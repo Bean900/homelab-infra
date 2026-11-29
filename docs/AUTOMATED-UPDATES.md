@@ -85,11 +85,17 @@ Datei: `infrastructure/storage/longhorn/recurring-jobs.yaml`
    git add platform/automation/renovate/secret.enc.yaml && git commit && git push
    ```
    Argo CD rollt die Renovate-App dann automatisch aus (Namespace `renovate`).
-3. Optional sofort testen:
-   ```bash
-   make renovate-run
-   kubectl --kubeconfig=./talos/kubeconfig -n renovate logs job/renovate-manual -f
-   ```
+3. Optional sofort testen: `make renovate-run` (siehe unten).
+
+## Renovate manuell starten
+
+```bash
+make renovate-run
+```
+
+- Startet einen einmaligen Renovate-Lauf **außerhalb** des Montags-CronJobs.
+- Nutzt dieselbe Konfiguration (`renovate.json`) und denselben Token wie der CronJob.
+- Alte manuelle Jobs (`renovate-manual-*`) werden vorher automatisch aufgeräumt.
 
 > Der Bot-Account (Besitzer des PAT) braucht **Schreibrechte** auf das Repo, damit
 > Renovate MRs mergen kann. Als Repo-Owner ist das automatisch gegeben.

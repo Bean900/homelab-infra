@@ -458,17 +458,19 @@ renovate-secret:
 	fi
 
 # Renovate manuell anstossen (statt auf den Montags-CronJob zu warten).
+# Eindeutiger Job-Name + Aufraeumen alter manueller Jobs -> beliebig oft wiederholbar.
 renovate-run:
 	@echo "🔍 Checking for kubeconfig at $(KUBECONFIG)..."
 	@if [ ! -f "$(KUBECONFIG)" ]; then \
 		echo "❌ Error: Kubeconfig not found at $(KUBECONFIG)! Run 'make setup-talos' first."; \
 		exit 1; \
 	fi
-	@echo "🚀 Triggering Renovate Job..."
-	kubectl --kubeconfig=$(KUBECONFIG) -n renovate create job renovate-manual \
-		--from=cronjob/renovate --dry-run=client -o yaml | \
-		kubectl --kubeconfig=$(KUBECONFIG) apply -f -
-	@echo "👉 Logs: kubectl --kubeconfig=$(KUBECONFIG) -n renovate logs job/renovate-manual -f"
+	@JOB="renovate-manual-$$(date +%Y%m%d-%H%M%S)"; \
+	echo "🧹 Cleanup alter manueller Renovate-Jobs..."; \
+	kubectl --kubeconfig=$(KUBECONFIG) -n renovate get jobs -o name 2>/dev/null | grep 'renovate-manual-' | xargs -r kubectl --kubeconfig=$(KUBECONFIG) -n renovate delete --ignore-not-found >/dev/null 2>&1; \
+	echo "🚀 Starte Renovate-Job $$JOB ..."; \
+	kubectl --kubeconfig=$(KUBECONFIG) -n renovate create job "$$JOB" --from=cronjob/renovate >/dev/null; \
+	echo "👉 Logs: kubectl --kubeconfig=$(KUBECONFIG) -n renovate logs job/$$JOB -f"
 
 shutdown-cluster:
 	@echo "⚠️ WARNING: This will shut down the ENTIRE cluster (nipogi first, then $(CONTROL_PLANE_IP))!"
