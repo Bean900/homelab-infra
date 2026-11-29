@@ -1,0 +1,404 @@
+version: v1alpha1 # Indicates the schema used to decode the contents.
+debug: false # Enable verbose logging to the console.
+persist: true
+# Provides machine specific configuration options.
+machine:
+    type: worker # Defines the role of the machine within the cluster.
+    token: ENC[AES256_GCM,data:wV5jziGR360Fdm66UlEoKqRIHZxDs+8=,iv:w3kA+Fkxy2ckVe2cusuT94mtgK9fTUeLVQ1PBOn1n48=,tag:zW2izA+PsqMdxkFbs6eD4Q==,type:str] # The `token` is used by a machine to join the PKI of the cluster.
+    # The root certificate authority of the PKI.
+    ca:
+        crt: ENC[AES256_GCM,data:76B96OT8CRKxABz2zBuN+Mbbqf5GEmVZdxwBV6/zXWRe1JfnNqpd8u/Rg4r3WoDrXdTRxvjuoiO4bgXddjBtgOqNtW4tTtYa4vPuithnfFN6AVvdjDVongEIZKjeb/cDE/PShiGgEZInB97NGKSLTrggQrSpYtpvFJe4ZbC41o3js7pOrJEqI/R6i/nTi4ct21qDn79JU9zNwuRVs4y94SY61FHzUPgg9f9Cj86IouVc0OALNIWlJ8mV78hFFq65G0LLr/dkf7vcfF9ZZ77Hqs1dcyOE+C/paFAxPlKXOVxWsrRrot/hJXJDC7OTnMyviMwCn5LZYqaTCwa0Zv+YUDDAXMgMP7v2jgnwOFRBzfxc89gV6dE9CAbAdG3Hv7DZOY2Fe5/IbMqM2TX+FC/4leNWGTS/lgdcwjsowMrL5ltthVToU7PHX1JMQfL2df4GOan56HlXdbjOOKi0SGlSsInFZtVF4RpyPTQEvZ2SIvHTr4HhviCHSbh+APAC6Q2e7eaS8eZ59MdarPPo4PiTIulRA3Q5VCmyQqY9ge9DqGRMk5aUsOfuiD/wljlgvVYKSq2fcVyOfYJzZlWFB1vn6yUYrlBMDN09n21bvi8mkfOoyRdn0xUuFVfCxBw3OEJjz9XDZz5M/i1pNlQE1CXsgH8l0zhkfSCODj1UE09Bo3gnh+UNuEdLSsJ48CRpcYtsQI8UtTP4kpPsBkOV4njDhqZmu0qGI52E4jrFUBjP3Zsvbj5ENs84BIfgMWJQ264pohL4343+aksJWEs3BbF9Uid/ThT1nRxGjWSNpHiBpoJQsPHM8ptUjVtlL6VHjcS0S/OpYLKOOPYhyJIvougP9Fi5PYzCYzg8ZiXduxdCffQCbqfi,iv:tTpiN3iqVqSWWA/Ata3JwR/IcPMN1082umDb6EW1SMM=,tag:KQlXHz3ADV1iJvRD4pT3sA==,type:str]
+        key: ""
+    # Extra certificate subject alternative names for the machine's certificate.
+    certSANs: []
+    #   # Uncomment this to enable SANs.
+    #   - 10.0.0.10
+    #   - 172.16.0.10
+    #   - 192.168.0.10
+    kubelet:
+        extraMounts:
+            - destination: /var/lib/longhorn
+              type: bind
+              source: /var/lib/longhorn
+              options:
+                - bind
+                - rshared
+                - rw
+    # Features describe individual Talos features that can be switched on or off.
+    features:
+        diskQuotaSupport: true # Enable XFS project quota support for EPHEMERAL partition and user disks.
+        # # Configures the logging system.
+        # logging:
+        #     # Logging destination.
+        #     destinations:
+        #         - endpoint: tcp://1.2.3.4:12345 # Where to send logs. Supported protocols are "tcp" and "udp".
+        #           format: json_lines # Logs format.
+        # logging:
+        #     # Logging destination.
+        #     destinations:
+        #         - endpoint: udp://127.0.0.1:12345 # Where to send logs. Supported protocols are "tcp" and "udp".
+        #           format: json_lines # Logs format.
+        #           # Extra tags (key-value) pairs to attach to every log message sent.
+        #           extraTags:
+        #             machine: worker-1
+        # # Configures the seccomp profiles for the machine.
+        # seccompProfiles:
+        #     - name: audit.json # The `name` field is used to provide the file name of the seccomp profile.
+        #       # The `value` field is used to provide the seccomp profile.
+        #       value:
+        #         defaultAction: SCMP_ACT_LOG
+# Provides cluster specific configuration options.
+cluster:
+    token: ENC[AES256_GCM,data:Wfm7dsd2IJ3sbWvtM+PJuAxMRy6FYIA=,iv:L7tU/lBUvK6DKuOVmm+21dVv3wkrD4Xpyx3L/Neo3Bs=,tag:513roiRgrhmLySnG7e4Qbw==,type:str] # The [bootstrap token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) used to join the cluster.
+    # # Etcd specific configuration options.
+    # etcd:
+    #     image: registry.k8s.io/etcd:v3.7.3 # The container image used to create the etcd service.
+    #     # The `ca` is the root certificate authority of the PKI.
+    #     ca:
+    #         crt: LS0tIEVYQU1QTEUgQ0VSVElGSUNBVEUgLS0t
+    #         key: LS0tIEVYQU1QTEUgS0VZIC0tLQ==
+    #     # Extra arguments to supply to etcd.
+    #     extraArgs:
+    #         election-timeout: "5000"
+    #     # The `advertisedSubnets` field configures the networks to pick etcd advertised IP from.
+    #     advertisedSubnets:
+    #         - 10.0.0.0/8
+    # # External cloud provider configuration.
+    # externalCloudProvider:
+    #     enabled: true # Enable external cloud provider.
+    #     # A list of urls that point to additional manifests for an external cloud provider.
+    #     manifests:
+    #         - https://raw.githubusercontent.com/kubernetes/cloud-provider-aws/v1.20.0-alpha.0/manifests/rbac.yaml
+    #         - https://raw.githubusercontent.com/kubernetes/cloud-provider-aws/v1.20.0-alpha.0/manifests/aws-cloud-controller-manager-daemonset.yaml
+    # # Settings for admin kubeconfig generation.
+    # adminKubeconfig:
+    #     certLifetime: 1h0m0s # Admin kubeconfig certificate lifetime (default is 1 year).
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: DiscoveryServiceConfig
+name: default # Name of the discovery service configuration.
+endpoint: https://discovery.talos.dev/ # Discovery service endpoint to use.
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: DiscoveryIdentityConfig
+clusterID: hXUbx/YBbv4RH7aCzY5mf36oG97nPz/mjFbf2DXH2VE= # Globally unique identifier for this cluster (base64 encoded random 32 bytes).
+clusterSecret: H58TxKYkgxsI83W7H8gIMWudlVUXAsLwR93Mi1ByW8Q= # Shared secret of cluster (base64 encoded random 32 bytes).
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+# The installer describes the source of the installation.
+installer:
+    image: factory.talos.dev/installer-secureboot/654f89bd9b7cc6fc59b0ef86b9eff3068e73154a09492c1b41800782747c84ce:v1.14.5 # Allows for supplying the image used to perform the installation.
+# The provisioning describes how the installation disk should be provisioned.
+provisioning:
+    # Matches disks to initialize as physical volumes.
+    diskSelector:
+        match: disk.dev_path == "/dev/nvme0n1" # CEL expression matching a disk.
+    wipe: true # Indicates if the installation disk should be wiped at installation time.
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+# Configuration for host DNS resolver.
+hostDNS:
+    enabled: true # Enable host DNS caching resolver.
+    forwardKubeDNSToHost: true # Use the host DNS resolver as upstream for Kubernetes CoreDNS pods.
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: VolumeConfig
+name: EPHEMERAL # Name of the volume.
+# The mount describes additional mount options.
+mount:
+    secure: true # Enable secure mount options (nosuid, nodev).
+# # The encryption describes how the volume is encrypted.
+# encryption:
+#     provider: luks2 # Encryption provider to use for the encryption.
+#     # Defines the encryption keys generation and storage method.
+#     keys:
+#         - slot: 0 # Key slot number for LUKS2 encryption.
+#           # Key which value is stored in the configuration file.
+#           static:
+#             passphrase: exampleKey # Defines the static passphrase value.
+#           
+#           # # KMS managed encryption key.
+#           # kms:
+#           #     endpoint: https://192.168.88.21:4443 # KMS endpoint to Seal/Unseal the key.
+#         - slot: 1 # Key slot number for LUKS2 encryption.
+#           # KMS managed encryption key.
+#           kms:
+#             endpoint: https://example-kms-endpoint.com # KMS endpoint to Seal/Unseal the key.
+#     cipher: aes-xts-plain64 # Cipher to use for the encryption. Depends on the encryption provider.
+#     blockSize: 4096 # Defines the encryption sector size.
+#     # Additional --perf parameters for the LUKS2 encryption.
+#     options:
+#         - no_read_workqueue
+#         - no_write_workqueue
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: FilesystemTrimConfig
+interval: 168h0m0s # The interval at which the filesystems are trimmed.
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: SecurityProfileConfig
+workloadIsolation: true # Enable workload isolation (run the container plane inside the sandbox namespace).
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+auto: "off" # A method to automatically generate a hostname for the machine.
+hostname: nipogi # A static hostname to set for the machine.
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: KubeClusterConfig
+clusterName: homelab # The cluster name.
+endpoint: https://192.168.178.101:6443 # The Kubernetes API endpoint.
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+# The `nodeIP` field is used to configure `--node-ip` flag for the kubelet.
+nodeIP: {}
+# Configures the node labels for the machine.
+labels:
+    homelab.lab/role: burst
+# Configures the node taints for the machine. Effect is optional.
+taints:
+    homelab.lab/burst: true:NoSchedule
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: KubeNetworkConfig
+dnsDomain: cluster.local # The domain used by Kubernetes DNS.
+# The pod subnet (CIDR), this can be a single value or two values for dual-stack clusters.
+podSubnets:
+    - 10.244.0.0/16
+# The service subnet (CIDR), this can be a single value or two values for dual-stack clusters.
+serviceSubnets:
+    - 10.96.0.0/12
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: KubeAPIServerCAConfig
+# The list of accepted CA certificates for the Kubernetes API server.
+acceptedCAs:
+    - |
+      -----BEGIN CERTIFICATE-----
+      MIIBijCCAS+gAwIBAgIQfHMlMTGRm377+CXKz51iFDAKBggqhkjOPQQDAjAVMRMw
+      EQYDVQQKEwprdWJlcm5ldGVzMB4XDTI2MTEyNzIyMjMyMloXDTM2MTEyNDIyMjMy
+      MlowFTETMBEGA1UEChMKa3ViZXJuZXRlczBZMBMGByqGSM49AgEGCCqGSM49AwEH
+      A0IABCO2y3JQs9ixaW1FekiwFFo0/gBMAz19YNgydRzeUzjXIZz0B9yIpS7fL2ot
+      OxstpiFA1ykzuM18HEU23HaPEo2jYTBfMA4GA1UdDwEB/wQEAwIChDAdBgNVHSUE
+      FjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4E
+      FgQUcbGtFODTjnG2B7asX7Yq6iDsGQowCgYIKoZIzj0EAwIDSQAwRgIhAIetxtSQ
+      vJwziQeX6iTTTfSenrtpLCCPyYcJyA5NZvJhAiEA/WHFTHTKCL4BZzij2QdwAlgk
+      UF/MIDpOBqe6BfGVVl8=
+      -----END CERTIFICATE-----
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1alpha1
+kind: KubePrismConfig
+port: 7445 # KubePrism port.
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoUzBMNGUyMzJ6SWRLNTMy
+            cURVUXFiY3hVVmk0ZFlKQXRHWCs0czA0Z1FzCjRvVmtwcHptVkxMQ3N0dW4vdjNH
+            NU5xek1xNGVpVWpuUUFJMi9ZL0tKeTgKLS0tIGhwOHdsaUhCallUZUFNaGxDSnJO
+            cFZ5YTFlL0hPZnVyKzFJc2EyQWh5Y00Kf5OgqPkaaU0HvQRVzHqMelPWroVOI5+a
+            wIffvo2MNm2uC4YkKX/U8Uvd9wX/YWKUfZn3PTdhd+iq59egrWuR3A==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
+    lastmodified: "2026-11-29T16:02:59Z"
+    mac: ENC[AES256_GCM,data:dIsTqJsdUpM9gEA8SXY39WHCCEURlU/5dOU5KS9JgWZBBYEkHuiPJOPaUBOGmDtYVrytFLYf8f/WKbXwqSeXXPwzrTpJQMWPSh7DI4qR9GcJ/TyRw9sZQ/rYrYM5eEjRsoGakTr1QiGS6hiu8i7dfZjsYue7Mn5xnRZN3nIkxt8=,iv:SeXUL/5HbN/hvBWBi1UQM8LeSQ0tpxk5L9YI2uYbFqU=,tag:kAKci8lpa8RnyKQiHDhf3Q==,type:str]
+    version: 3.13.3

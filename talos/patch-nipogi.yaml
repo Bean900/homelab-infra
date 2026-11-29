@@ -14,6 +14,14 @@ apiVersion: v1alpha1
 kind: KubeletConfig
 $patch: delete
 ---
+# Installationsziel ist /dev/nvme0n1 (NODE_DISK im Makefile). wipe: true erlaubt
+# eine saubere Neuinstallation, auch wenn auf der NVMe noch ein alter
+# Talos-Stand (z.B. aus der Zeit als nipogi noch Control-Plane war) liegt.
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  wipe: true
+---
 machine:
   kubelet:
     # Longhorn braucht den Mount auf jedem Node, der Volumes attachen soll.
