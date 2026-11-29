@@ -61,6 +61,13 @@ volumeType: directory
 ---
 apiVersion: v1alpha1
 kind: KubeNodeConfig
+# Kubelet-Node-IP fest auf die echte Node-IP (nicht die kube-vip-VIP .100).
+# Ohne diese Einschraenkung registriert sich der Kubelet nach dem Start von
+# kube-vip (VIP liegt auf derselben Schnittstelle) ggf. mit der VIP als Node-IP.
+nodeIP:
+  validSubnets:
+    - 192.168.178.0/24
+    - '!192.168.178.100/32'
 labels:
   # Dauerhaft laufender Node. Stateful Pods koennen diesen Selector nutzen.
   homelab.lab/role: always-on
