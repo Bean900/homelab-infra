@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: setup-node1 setup-node2 setup-talos gitops-init gitops-patch get-argocd-password init-security sops-encrypt sops-decrypt traefik-secret longhorn-secret shutdown-cluster export-secrets join-worker join-controlplane power-manager-secret burst-on burst-off burst-auto burst-status burst-diagnose
+.PHONY: install status setup-node1 setup-node2 setup-talos gitops-init gitops-patch get-argocd-password init-security sops-encrypt sops-decrypt traefik-secret longhorn-secret shutdown-cluster export-secrets join-worker join-controlplane power-manager-secret burst-on burst-off burst-auto burst-status burst-diagnose
 
 # Node & Cluster Configuration
 # Echte IP des Control-Plane-Nodes. Sie dient als Cluster-Endpoint (:6443) und fuer Talos (:50000/trustd).
@@ -8,6 +8,8 @@ SHELL := /bin/bash
 # kube-vip laeuft hier nicht im Control-Plane-Modus, und er ist selbst ein Pod (braucht den API-Server -> Henne-Ei).
 CONTROL_PLANE_IP ?= 192.168.178.101
 CLUSTER_NAME     ?= homelab
+# Installationsziel fuer Talos (talos/patch.yaml setzt machine.install.disk=/dev/sda
+# und ueberschreibt damit das --install-disk-Flag; dieser Wert steuert den Disk-Check).
 DISK_NAME        ?= sda
 SCHEMATIC_ID     ?= 654f89bd9b7cc6fc59b0ef86b9eff3068e73154a09492c1b41800782747c84ce
 TALOS_VERSION    ?= v1.14.5
@@ -34,6 +36,19 @@ SOPS_MANAGED_FILES ?= talos/controlplane.yaml talos/kubeconfig talos/talosconfig
 # ==========================================
 # W O R K F L O W   T A R G E T S
 # ==========================================
+
+# Komplettinstallation von Node 1 in EINEM Befehl (idempotent bei bestehendem Cluster):
+# Talos aufsetzen (vorhandene Secrets werden wiederverwendet) -> Secrets verschluesseln ->
+# ArgoCD + Root-App installieren. ArgoCD rollt danach automatisch alle Apps aus.
+install: setup-node1 gitops-init
+	@echo "🎉 Installation von Node 1 angestossen - ArgoCD rollt nun alle Apps aus."
+	@echo "👉 Fortschritt: 'make status' oder 'kubectl get applications -n argocd'."
+
+# Kurzer Ueberblick ueber Cluster- und ArgoCD-Zustand.
+status:
+	@echo "=== Nodes ==="; kubectl --kubeconfig=$(KUBECONFIG) get nodes -L homelab.lab/role 2>/dev/null || echo "(Cluster/Kubeconfig noch nicht bereit)"
+	@echo "=== ArgoCD Applications ==="; kubectl --kubeconfig=$(KUBECONFIG) get applications -n argocd 2>/dev/null || true
+	@echo "=== Nicht gesunde Pods ==="; kubectl --kubeconfig=$(KUBECONFIG) get pods -A 2>/dev/null | grep -vE 'Running|Completed' || true
 
 # 1. Schritt: Node 1 komplett aufsetzen, Secrets exportieren und alles verschlüsseln
 setup-node1: setup-talos sops-encrypt
@@ -69,8 +84,12 @@ setup-talos:
 	
 	@echo "⚙️ Generating Talos configuration in $(OUTPUT_DIR)..."
 	@mkdir -p $(OUTPUT_DIR)
-	@echo "🔑 Erzeuge NEUE Cluster-Secrets ($(SECRETS_FILE)) - einzige Quelle für Control-Plane UND Worker..."
-	talosctl gen secrets -o $(SECRETS_FILE) --force
+	@if [ -f "$(SECRETS_FILE)" ]; then \
+		echo "🔑 Wiederverwende vorhandene Cluster-Secrets ($(SECRETS_FILE)) - stabile Quelle fuer Node 2."; \
+	else \
+		echo "🔑 Erzeuge NEUE Cluster-Secrets ($(SECRETS_FILE)) - einzige Quelle für Control-Plane UND Worker..."; \
+		talosctl gen secrets -o $(SECRETS_FILE) --force; \
+	fi
 	talosctl gen config $(CLUSTER_NAME) https://$(CONTROL_PLANE_IP):6443 \
 		--with-secrets $(SECRETS_FILE) \
 		--output-types controlplane,talosconfig \

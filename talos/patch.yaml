@@ -1,6 +1,13 @@
 # ============================================================
-# HP260G4 - einziger Control-Plane-Node, laeuft 24/7
-# Zusaetzlich Worker: hier laufen alle dauerhaften Pods.
+# HP260G4 - Node 1 / einziger Control-Plane-Node, laeuft 24/7
+# Zusaetzlich Worker: nipogi (Burst-Node, wird regelmaessig ausgeschaltet)
+#
+# Longhorn:
+# - SATA-Systemdisk (/dev/sda): /var/mnt/longhorn-sata
+#   Verzeichnis auf Talos-EPHEMERAL (teilt sich dessen Dateisystem/Kapazitaet).
+# - NVMe (/dev/nvme0n1): /var/lib/longhorn-nvme
+#   Eigene Partition / eigenes Dateisystem.
+# - Longhorn registriert beide Pfade als getrennte Disks auf Node 1.
 # ============================================================
 apiVersion: v1alpha1
 kind: HostnameConfig
@@ -11,29 +18,60 @@ apiVersion: v1alpha1
 kind: KubeletConfig
 $patch: delete
 ---
+# Talos wird weiterhin auf der SATA-SSD installiert.
+# Das Installationsziel kommt aus dem Makefile (--install-disk /dev/sda) und erzeugt
+# das UnattendedInstallConfig (Talos >= 1.14). Ein zusaetzliches "machine.install"
+# waere damit inkompatibel. wipe: true erlaubt eine reproduzierbare Neuinstallation.
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  wipe: true
+---
 machine:
   disks:
     - device: /dev/nvme0n1
       partitions:
-        - mountpoint: /var/lib/longhorn
+        - mountpoint: /var/lib/longhorn-nvme
   kubelet:
     extraMounts:
-      - destination: /var/lib/longhorn
+      # Eigene NVMe-Partition fuer Longhorn.
+      - destination: /var/lib/longhorn-nvme
         type: bind
-        source: /var/lib/longhorn
+        source: /var/lib/longhorn-nvme
+        options:
+          - bind
+          - rshared
+          - rw
+      # Verzeichnis auf der SATA-Systemdisk fuer die zweite Longhorn-Replica.
+      - destination: /var/mnt/longhorn-sata
+        type: bind
+        source: /var/mnt/longhorn-sata
         options:
           - bind
           - rshared
           - rw
 ---
+# Die SATA-Systemdisk wird NICHT neu partitioniert.
+# volumeType: directory erzeugt /var/mnt/longhorn-sata innerhalb von /var
+# (EPHEMERAL), das auf /dev/sda liegt.
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: longhorn-sata
+volumeType: directory
+---
 apiVersion: v1alpha1
 kind: KubeNodeConfig
 labels:
-  # Dauerhaft laufender Node. Pods, die nur hier laufen duerfen, nutzen diesen Selector.
+  # Dauerhaft laufender Node. Stateful Pods koennen diesen Selector nutzen.
   homelab.lab/role: always-on
-  # Longhorn legt Disks NUR auf Nodes mit diesem Label an (nipogi hat keine Storage-Disk,
-  # weil er regelmaessig ausgeschaltet wird).
-  node.longhorn.io/create-default-disk: "true"
+  # 'config' aktiviert Longhorns benutzerdefinierte Disk-Konfiguration.
+  node.longhorn.io/create-default-disk: "config"
+annotations:
+  # Longhorn legt auf Node 1 zwei getrennte Filesystem-Disks an.
+  # Die Annotation wird nur beim erstmaligen Anlegen der Longhorn-Disks ausgewertet.
+  node.longhorn.io/default-disks-config: >-
+    [{"name":"longhorn-sata","path":"/var/mnt/longhorn-sata","allowScheduling":true},
+     {"name":"longhorn-nvme","path":"/var/lib/longhorn-nvme","allowScheduling":true}]
 taints:
   node-role.kubernetes.io/control-plane:
     $patch: delete

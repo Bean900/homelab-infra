@@ -1,27 +1,55 @@
-# Storage-Konzept (Power-Management):
-#  - Daten liegen NUR auf dem 24/7-Node (HP260G4, Label node.longhorn.io/create-default-disk=true).
-#  - nipogi hat keine Longhorn-Disk. Er greift per iSCSI auf Volumes zu, die auf dem HP liegen.
-#    Dadurch gibt es beim Herunterfahren von nipogi nie degradierte Volumes / Replica-Rebuilds.
-#  - Deshalb nur 1 Replica (ein 2. Replica koennte nirgends liegen und waere dauerhaft "degraded").
-#    Redundanz -> ueber Backups (siehe recurring-jobs.yaml.later).
+# Longhorn Helm values - HP260G4 mit zwei lokalen Disks
+#
+# Storage:
+# - Nur HP260G4 besitzt Longhorn-Disks (longhorn-sata + longhorn-nvme).
+# - Jede neue Standard-Volume wird mit zwei Replikaten angelegt.
+# - Replica 1 und Replica 2 muessen auf unterschiedlichen Longhorn-Disks liegen.
+# - Beide Replikate duerfen auf demselben Kubernetes-Node liegen.
+#
+# Workload-Komponenten:
+# - Longhorn Manager / CSI-Komponenten duerfen auch auf nipogi laufen.
+# - nipogi hat keine Longhorn-Disk und dient nur als Client/Attach-Node per iSCSI.
+# - Deshalb hier KEIN global.nodeSelector und KEIN systemManagedComponentsNodeSelector
+#   auf homelab.lab/role=always-on setzen.
+
 defaultSettings:
+  # Default fuer Volumes, die ueber die Longhorn-UI angelegt werden.
+  # Fuer Kubernetes-PVCs ist persistence.defaultClassReplicaCount massgeblich.
+  defaultReplicaCount: 2
+  # Nur Nodes mit node.longhorn.io/create-default-disk=true oder =config
+  # bekommen automatisch Longhorn-Disks.
   createDefaultDiskLabeledNodes: true
-  defaultReplicaCount: 1
+
   defaultDataLocality: disabled
+
+  # Erlaubt zwei Replikate desselben Volumes auf demselben Node.
   replicaSoftAntiAffinity: true
+
+  # Verhindert, dass beide Replikate auf derselben Longhorn-Disk liegen.
+  # false = keine zweite Replica auf einer Disk mit bereits vorhandener Replica.
+  replicaDiskSoftAntiAffinity: false
+
+  # Die Replikate duerfen in derselben Zone liegen.
+  replicaZoneSoftAntiAffinity: true
+
   storageMinimalAvailablePercentage: 10
-  # Falls nipogi ungeplant ausfaellt (Stromausfall o.ae.): StatefulSet-/Deployment-Pods
-  # automatisch loeschen, damit sie auf dem HP neu starten koennen (sonst haengen sie in Terminating).
+
+  # Bei Ausfall eines Nodes Workload-Pods loeschen, damit Controller sie
+  # auf einem verfuegbaren Node neu starten koennen.
   nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
-  # Longhorn-Systemkomponenten (instance-manager, engine-image, ...) muessen auch auf dem
-  # getainteten Burst-Node laufen, sonst koennen dort keine Volumes attached werden.
+
+  # Systemverwaltete Longhorn-Komponenten duerfen den Burst-Node taint tolerieren.
+  # So koennen Workloads auf nipogi Longhorn-Volumes anhangen.
   taintToleration: "homelab.lab/burst=true:NoSchedule"
+
 persistence:
   defaultClass: true
-  defaultClassReplicaCount: 1
+  defaultClassReplicaCount: 2
   reclaimPolicy: Retain
+
 longhornUI:
   replicas: 1
+
 longhornManager:
   priorityClass: ""
   tolerations:
@@ -29,6 +57,7 @@ longhornManager:
       operator: Equal
       value: "true"
       effect: NoSchedule
+
 longhornDriver:
   tolerations:
     - key: homelab.lab/burst
