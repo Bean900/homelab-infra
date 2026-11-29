@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: install status setup-node1 setup-node2 setup-talos gitops-init gitops-patch get-argocd-password init-security sops-encrypt sops-decrypt traefik-secret longhorn-secret shutdown-cluster export-secrets join-worker join-controlplane power-manager-secret burst-on burst-off burst-auto burst-status burst-diagnose
+.PHONY: install status setup-node1 setup-node2 setup-talos gitops-init gitops-patch get-argocd-password init-security sops-encrypt sops-decrypt traefik-secret longhorn-secret shutdown-cluster export-secrets join-worker join-controlplane power-manager-secret burst-on burst-off burst-auto burst-status burst-diagnose renovate-secret renovate-run
 
 # Node & Cluster Configuration
 # Echte IP des Control-Plane-Nodes. Sie dient als Cluster-Endpoint (:6443) und fuer Talos (:50000/trustd).
@@ -430,6 +430,45 @@ burst-diagnose:
 	@kubectl --kubeconfig=$(KUBECONFIG) get pods -A -o wide --field-selector spec.nodeName=$(NODE_HOSTNAME)
 	@echo "=== 5) Wo laufen Minecraft / Longhorn-Instance-Manager?"
 	@kubectl --kubeconfig=$(KUBECONFIG) get pods -A -o wide | grep -E "minecraft|instance-manager|engine-image" || true
+
+# ==========================================
+# A U T O M A T E D   U P D A T E S   (Renovate)
+# ==========================================
+
+# GitHub-PAT (Scope: repo) als SOPS-Secret ablegen. Renovate nutzt ihn, um MRs zu
+# oeffnen und Minor/Patch-Updates automatisch zu mergen (siehe docs/AUTOMATED-UPDATES.md).
+# Token erzeugen: GitHub -> Settings -> Developer settings -> Personal access tokens.
+renovate-secret:
+	@command -v sops >/dev/null 2>&1 || { echo "❌ Error: 'sops' CLI is not installed."; exit 1; }
+	@command -v kubectl >/dev/null 2>&1 || { echo "❌ Error: 'kubectl' is not installed."; exit 1; }
+	@[ -f .sops.yaml ] || { echo "❌ Error: No '.sops.yaml' found in root directory!"; exit 1; }
+	@read -s -p "GitHub Personal Access Token (scope: repo): " TOKEN; echo ""; \
+	if [ -z "$$TOKEN" ]; then echo "❌ Token darf nicht leer sein."; exit 1; fi; \
+	OUT_FILE="platform/automation/renovate/secret.enc.yaml"; \
+	if kubectl create secret generic renovate-github \
+		--namespace renovate \
+		--from-literal=GITHUB_TOKEN="$$TOKEN" \
+		--dry-run=client -o yaml | \
+		sops --filename-override "$$OUT_FILE" --encrypt /dev/stdin > "$$OUT_FILE.tmp"; then \
+		mv "$$OUT_FILE.tmp" "$$OUT_FILE"; \
+		echo "✅ Gespeichert: $$OUT_FILE"; \
+		echo "👉 Jetzt: git add $$OUT_FILE && git commit && git push (ArgoCD rollt aus)"; \
+	else \
+		rm -f "$$OUT_FILE.tmp"; echo "❌ Error during SOPS encryption."; exit 1; \
+	fi
+
+# Renovate manuell anstossen (statt auf den Montags-CronJob zu warten).
+renovate-run:
+	@echo "🔍 Checking for kubeconfig at $(KUBECONFIG)..."
+	@if [ ! -f "$(KUBECONFIG)" ]; then \
+		echo "❌ Error: Kubeconfig not found at $(KUBECONFIG)! Run 'make setup-talos' first."; \
+		exit 1; \
+	fi
+	@echo "🚀 Triggering Renovate Job..."
+	kubectl --kubeconfig=$(KUBECONFIG) -n renovate create job renovate-manual \
+		--from=cronjob/renovate --dry-run=client -o yaml | \
+		kubectl --kubeconfig=$(KUBECONFIG) apply -f -
+	@echo "👉 Logs: kubectl --kubeconfig=$(KUBECONFIG) -n renovate logs job/renovate-manual -f"
 
 shutdown-cluster:
 	@echo "⚠️ WARNING: This will shut down the ENTIRE cluster (nipogi first, then $(CONTROL_PLANE_IP))!"

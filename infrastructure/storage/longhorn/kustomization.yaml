@@ -5,6 +5,7 @@ resources:
   - certificate-longhorn.yaml
   - ingressroute-longhorn.yaml
   - middleware-basic-auth.yaml
+  - recurring-jobs.yaml
 helmCharts:
   - name: longhorn
     repo: https://charts.longhorn.io

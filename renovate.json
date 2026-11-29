@@ -1,0 +1,88 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "baseBranchPatterns": ["main"],
+  "gitAuthor": "Renovate Bot <renovate@homelab.lab>",
+  "dependencyDashboard": { "autoclose": true },
+  "ignorePaths": ["**/*.enc.yaml", "tmp/**"],
+  "rangeStrategy": "bump",
+  "rebaseWhen": "conflicted",
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "kubernetes": {
+    "managerFilePatterns": ["/\\.yaml$/"]
+  },
+  "packageRules": [
+    {
+      "description": "Disable noisy Kubernetes apiVersion bumps (schema versions, not software)",
+      "matchDatasources": ["kubernetes-api"],
+      "enabled": false
+    },
+    {
+      "description": "Major updates stay as open PRs for manual review",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["major"]
+    },
+    {
+      "description": "Minor/patch/digest updates are auto-merged",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true,
+      "addLabels": ["automerge"]
+    },
+    {
+      "description": "Low-risk init-container images auto-merge on every bump",
+      "matchPackageNames": ["busybox", "curlimages/curl", "python", "viaductoss/ksops"],
+      "automerge": true,
+      "addLabels": ["automerge"]
+    },
+    {
+      "description": "Minecraft image is intentionally :latest; the game version is managed manually",
+      "matchPackageNames": ["itzg/minecraft-server"],
+      "enabled": false
+    },
+    {
+      "description": "Renovate updates its own runner image",
+      "matchPackageNames": ["renovate/renovate"],
+      "automerge": true,
+      "addLabels": ["automerge"]
+    },
+    {
+      "description": "ArgoCD version is managed by the regex manager below (avoid duplicate kustomize PR)",
+      "matchFileNames": ["cluster/argo-cd/kustomization.yaml"],
+      "matchManagers": ["kustomize"],
+      "enabled": false
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Talos version (makefile TALOS_VERSION + power-manager talosctl download URL)",
+      "managerFilePatterns": [
+        "/^makefile$/",
+        "/^platform/automation/power-manager/deployment\\.yaml$/"
+      ],
+      "matchStrings": [
+        "TALOS_VERSION\\s*\\?=\\s*v?(?<currentValue>\\d+\\.\\d+\\.\\d+)",
+        "releases/download/v(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "siderolabs/talos",
+      "extractVersionTemplate": "^v(?<version>.*)$",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Argo CD version in cluster/argo-cd/kustomization.yaml (remote install.yaml)",
+      "managerFilePatterns": ["/^cluster/argo-cd/kustomization\\.yaml$/"],
+      "matchStrings": [
+        "argoproj/argo-cd/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/manifests/install\\.yaml"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "argoproj/argo-cd",
+      "extractVersionTemplate": "^v(?<version>.*)$",
+      "versioningTemplate": "semver"
+    }
+  ]
+}

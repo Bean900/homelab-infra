@@ -16,11 +16,19 @@ Details, setup order and operation: **[docs/POWER-MANAGEMENT.md](docs/POWER-MANA
 - `talos/` - Talos machine config patches (`patch.yaml` = HP, `patch-nipogi.yaml` = nipogi worker); generated configs are SOPS-encrypted
 - `cluster/` - Argo CD root app + ApplicationSets (one per layer)
 - `infrastructure/` - kube-vip, Longhorn, metrics-server
-- `platform/` - Traefik, cert-manager, AdGuard, power-manager
+- `platform/` - Traefik, cert-manager, AdGuard, power-manager, Renovate (auto-updates)
 - `applications/` - Minecraft, Home Assistant
 
 Every directory two levels below `infrastructure/`, `platform/` and `applications/` becomes one Argo CD application
 (see `cluster/applicationsets/`).
+
+## Automated updates
+
+Renovate (self-hosted CronJob) öffnet automatisch MRs für neue Versionen und
+merged Minor/Patch-Updates selbst; Major-Updates bleiben als offener MR stehen.
+Als Sicherheitsnetz laufen Longhorn-Snapshots der PVCs alle 6 h auf dem Server.
+
+→ Einrichtung & Details: **[docs/AUTOMATED-UPDATES.md](docs/AUTOMATED-UPDATES.md)**
 
 ## Quick start (from scratch)
 

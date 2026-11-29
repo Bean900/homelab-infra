@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: renovate
+
+resources:
+  - namespace.yaml
+  - cronjob.yaml
+
+# GitHub-PAT als SOPS-Secret. Erzeugen/ersetzen mit:  make renovate-secret
+generators:
+  - ksops-generator.yaml

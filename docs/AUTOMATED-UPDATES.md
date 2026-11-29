@@ -1,0 +1,114 @@
+# Automatische Updates (Renovate + Longhorn-Backup)
+
+Ziel: Software im Homelab wird automatisch aktualisiert, ohne dass du dich darum
+kümmern musst — mit einem lokalen Backup als Sicherheitsnetz.
+
+## Überblick
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│ 1. Backup (im Cluster)                                              │
+│    Longhorn-Snapshots der PVCs alle 6 h (auf dem Server)            │
+├─────────────────────────────────────────────────────────────────────┤
+│ 2. Renovate (CronJob, Montag 03:00)                                 │
+│    findet neue Versionen (Helm-Charts, Images, Talos, ArgoCD)       │
+├─────────────────────────────────────────────────────────────────────┤
+│ 3. Auto-Merge                                                       │
+│    Minor/Patch  -> Renovate merged den MR automatisch               │
+│    Major        -> offener MR, den du selbst mergst                 │
+├─────────────────────────────────────────────────────────────────────┤
+│ 4. Argo CD sync (bereits vorhanden: automated + selfHeal)           │
+│    rollt die Änderung automatisch ins Cluster                       │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+## Was aktualisiert wird
+
+| Quelle | Manager | Beispiel |
+|---|---|---|
+| Helm-Charts in `kustomization.yaml` | `kustomize` | Longhorn, metrics-server, cert-manager, Traefik |
+| Container-Images in Kubernetes-Manifesten | `kubernetes` | Home Assistant, AdGuard, kube-vip, busybox, curl, python, ksops |
+| Talos-Version (`makefile` + Power-Manager) | `regex` | `siderolabs/talos` |
+| Argo CD (`cluster/argo-cd/kustomization.yaml`) | `regex` | `argoproj/argo-cd` |
+| Renovate selbst (CronJob-Image) | `kubernetes` | `renovate/renovate` |
+
+Bewusst **nicht** automatisiert:
+
+- **Minecraft** (`itzg/minecraft-server:latest` + `VERSION`-Env): `:latest` ist
+  absichtlich gewählt; die eigentliche Spielversion (26.x) wird manuell gepflegt,
+  weil ein Update die Welt betreffen kann.
+- **SOPS-verschlüsselte Dateien** (`*.enc.yaml`) werden ignoriert.
+
+## Auto-Merge-Regeln
+
+- **Minor / Patch / Digest** → werden automatisch gemerged (kein Eingriff nötig).
+- **Major** (z. B. ArgoCD 3→4, Home Assistant 2026→2027) → Renovate lässt **einen
+  offenen MR pro Service** stehen, den du in Ruhe selbst mergen kannst.
+- Einige risikoarme Init-Container (`busybox`, `curl`, `python`, `ksops`) werden
+  auch bei Major automatisch gemerged.
+
+### Was ist das „Dependency Dashboard“?
+
+Renovate pflegt unter **Issues** ein automatisch aktualisiertes Issue
+(„Dependency Dashboard“). Es ist nur eine **Übersicht** aller ausstehenden Updates
+mit Checkboxen, über die du Updates manuell anstoßen/ablehnen kannst. Du musst es
+nicht benutzen — die offenen Major-MRs kannst du wie gewohnt direkt im PR-Bereich
+mergen. Das Dashboard dient rein als Übersicht.
+
+## Backup (Longhorn-Snapshots)
+
+Datei: `infrastructure/storage/longhorn/recurring-jobs.yaml`
+
+- Snapshots laufen **alle 6 h** und behalten die letzten **4** Snapshots (24 h).
+- Abgedeckt: `adguard`, `home-assistant`, `minecraft` (Zuordnung über das PVC-Label
+  `recurring-job-group.longhorn.io/<gruppe>: enabled`).
+- Die Snapshots liegen **auf dem Server** (Longhorn-Disks) und sind damit der
+  „Backup vor dem Update“-Schutz: Da Renovate nur Minor/Patch automatisch merged
+  und das Backup höchstens ~6 h alt ist, kannst du nach einem fehlgeschlagenen
+  Update auf einen frischen Stand zurück.
+
+> ⚠️ Longhorn-Snapshots liegen auf derselben Disk wie die Daten. Gegen einen
+> **Disk-/Node-Ausfall** schützen sie nicht. Für 3-2-1-Sicherheit später ein
+> `task: backup` auf ein S3-Ziel (z. B. dein Garage) ergänzen.
+
+> ℹ️ Empfehlung: Da du nur **einen** Control-Plane-Node hast, ist zusätzlich ein
+> **etcd-Snapshot** sehr sinnvoll (Cluster-Zustand/Secrets). Das ist hier noch nicht
+> eingerichtet — sag Bescheid, wenn ich es ergänzen soll.
+
+## Einmalige Einrichtung
+
+1. **GitHub-PAT erzeugen** (Scope: `repo`), den der Renovate-Bot zum Öffnen/Mergen
+   der MRs nutzt. GitHub → *Settings → Developer settings → Personal access tokens*.
+2. Token verschlüsselt ablegen und pushen:
+   ```bash
+   make renovate-secret
+   git add platform/automation/renovate/secret.enc.yaml && git commit && git push
+   ```
+   Argo CD rollt die Renovate-App dann automatisch aus (Namespace `renovate`).
+3. Optional sofort testen:
+   ```bash
+   make renovate-run
+   kubectl --kubeconfig=./talos/kubeconfig -n renovate logs job/renovate-manual -f
+   ```
+
+> Der Bot-Account (Besitzer des PAT) braucht **Schreibrechte** auf das Repo, damit
+> Renovate MRs mergen kann. Als Repo-Owner ist das automatisch gegeben.
+
+## Wichtige Hinweise / Optimierungen gegenüber dem ursprünglichen Vorgehen
+
+1. **Backup läuft dauerhaft im Cluster statt „einmalig vor dem Merge“.** Renovate
+   arbeitet asynchron; ein einzelnes Backup direkt vor dem Merge ist ohne Tunnel
+   von GitHub ins Homelab nicht zuverlässig triggerbar. Ein 6-h-Snapshot-Zyklus
+   garantiert immer ein frisches Backup.
+2. **Blind alles zu mergen ist riskant** — deshalb nur Minor/Patch automatisch,
+   Major als offener MR.
+3. **Versions-Drift behoben:** der Power-Manager lud `talosctl v1.14.1`, das
+   `makefile` nutzt `v1.14.5`. Beide sind jetzt auf `v1.14.5` und werden von
+   Renovate gemeinsam aktualisiert.
+
+## Zeitplan anpassen
+
+- Renovate-Zeitpunkt: `spec.schedule` in
+  `platform/automation/renovate/cronjob.yaml` (Standard: Montag 03:00).
+- Snapshot-Intervall: `spec.cron` in
+  `infrastructure/storage/longhorn/recurring-jobs.yaml`.

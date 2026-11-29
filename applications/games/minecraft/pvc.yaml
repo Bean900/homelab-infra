@@ -4,6 +4,7 @@ metadata:
   name: minecraft-data
   labels:
     app.kubernetes.io/name: minecraft
+    recurring-job-group.longhorn.io/minecraft: enabled
 spec:
   accessModes:
     - ReadWriteOnce

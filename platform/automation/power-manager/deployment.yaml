@@ -36,7 +36,7 @@ spec:
             - -ec
             - |
               cd /opt/bin
-              BASE="https://github.com/siderolabs/talos/releases/download/v1.14.1"
+              BASE="https://github.com/siderolabs/talos/releases/download/v1.14.5"
               curl -fsSL --retry 5 --retry-delay 5 -o talosctl "$BASE/talosctl-linux-amd64"
               curl -fsSL --retry 5 --retry-delay 5 -o sha256sum.txt "$BASE/sha256sum.txt"
               EXPECTED="$(grep 'talosctl-linux-amd64$' sha256sum.txt | awk '{print $1}' | head -n1)"

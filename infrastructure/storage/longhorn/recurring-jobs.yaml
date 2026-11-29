@@ -1,0 +1,46 @@
+# Lokale Longhorn-Snapshots der App-Daten ("Backup auf dem Server").
+#
+# Longhorn-Snapshots sind Copy-on-Write-Schnappschuesse, die auf den Longhorn-Disks
+# desselben Nodes gespeichert werden. Sie schuetzen vor App-seitigem Datenverlust
+# (Fehlkonfiguration, versehentliches Loeschen), NICHT vor einem kompletten Disk-
+# oder Node-Ausfall. Fuer echte Ausfallsicherheit (3-2-1) spaeter zusaetzlich ein
+# Offsite-Backup (task: backup) auf ein S3-kompatibles Ziel (z. B. Garage) einrichten.
+#
+# Zuordnung ueber PVC-Labels "recurring-job-group.longhorn.io/<gruppe>: enabled"
+# (siehe pvc.yaml der jeweiligen App). Snapshot-Zeitpunkte sind gestaffelt, um
+# gleichzeitige I/O-Spitzen zu vermeiden.
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: adguard-snapshot
+  namespace: longhorn-system
+spec:
+  cron: "0 */6 * * *"        # alle 6 h
+  task: "snapshot"
+  groups: ["adguard"]
+  retain: 4                  # letzte 4 Snapshots (= 24 h)
+  concurrency: 1
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: home-assistant-snapshot
+  namespace: longhorn-system
+spec:
+  cron: "20 */6 * * *"
+  task: "snapshot"
+  groups: ["home-assistant"]
+  retain: 4
+  concurrency: 1
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: minecraft-snapshot
+  namespace: longhorn-system
+spec:
+  cron: "40 */6 * * *"
+  task: "snapshot"
+  groups: ["minecraft"]
+  retain: 4
+  concurrency: 1
