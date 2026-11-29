@@ -10,7 +10,7 @@ kümmern musst — mit einem lokalen Backup als Sicherheitsnetz.
 │ 1. Backup (im Cluster)                                              │
 │    Longhorn-Snapshots der PVCs alle 6 h (auf dem Server)            │
 ├─────────────────────────────────────────────────────────────────────┤
-│ 2. Renovate (CronJob, Montag 03:00)                                 │
+│ 2. Renovate (CronJob, täglich 03:00)                                 │
 │    findet neue Versionen (Helm-Charts, Images, Talos, ArgoCD)       │
 ├─────────────────────────────────────────────────────────────────────┤
 │ 3. Auto-Merge                                                       │
@@ -97,12 +97,41 @@ Datei: `infrastructure/storage/longhorn/recurring-jobs.yaml`
 make renovate-run
 ```
 
-- Startet einen einmaligen Renovate-Lauf **außerhalb** des Montags-CronJobs.
+- Startet einen einmaligen Renovate-Lauf **außerhalb** des nächtlichen CronJobs.
 - Nutzt dieselbe Konfiguration (`renovate.json`) und denselben Token wie der CronJob.
 - Alte manuelle Jobs (`renovate-manual-*`) werden vorher automatisch aufgeräumt.
 
 > Der Bot-Account (Besitzer des PAT) braucht **Schreibrechte** auf das Repo, damit
 > Renovate MRs mergen kann. Als Repo-Owner ist das automatisch gegeben.
+
+## Talos-Upgrade (OS) — ein Sonderfall
+
+Renovate aktualisiert `TALOS_VERSION` im `makefile` (und den talosctl-Download im
+Power-Manager) und merged den MR automatisch. **Aber:** Der Merge ändert nur die
+Versionsreferenz in Git — die **Nodes selbst** werden davon nicht upgegradet.
+Talos ist das Betriebssystem; ein Upgrade ist ein `talosctl upgrade` + **Reboot**
+jedes Nodes.
+
+```bash
+make talos-upgrade
+```
+
+Das Target liest `TALOS_VERSION`/`SCHEMATIC_ID` aus dem `makefile` und upgraded
+erst den Control-Plane, wartet auf `talosctl health`, dann den Worker (falls er an ist).
+
+> ⚠️ **Wichtige Eigenheiten deines Setups:**
+> - **Single-Control-Plane** → während des Reboots ist der API-Server (kurz) weg,
+>   das ganze Cluster pausiert.
+> - `--drain=false`, weil auf dem CP-Node alle Always-on-Workloads laufen (ein
+>   Drain würde dort hängen). Minecraft/Home Assistant vorher ggf. sauber stoppen.
+> - Notfall-Rollback: `talosctl rollback --nodes <ip>` (bootet das vorherige A/B-Image).
+
+**Warum nicht vollautomatisch?** Ein automatisches Talos-Upgrade (CronJob im
+Cluster) wäre möglich, bräuchte aber die Talos-Rolle `os:admin` (hohe Rechte) und
+würde selbsttätig Cluster-Ausfälle erzeugen. Für ein Single-Control-Plane-Homelab
+ist der **eine manuelle Befehl** (`make talos-upgrade`) nach jedem Talos-MR der
+sichere Kompromiss: Renovate erledigt Erkennen + MR + Merge, du stößt nur den
+Reboot an.
 
 ## Wichtige Hinweise / Optimierungen gegenüber dem ursprünglichen Vorgehen
 
@@ -113,12 +142,12 @@ make renovate-run
 2. **Blind alles zu mergen ist riskant** — deshalb nur Minor/Patch automatisch,
    Major als offener MR.
 3. **Versions-Drift behoben:** der Power-Manager lud `talosctl v1.14.1`, das
-   `makefile` nutzt `v1.14.5`. Beide sind jetzt auf `v1.14.5` und werden von
-   Renovate gemeinsam aktualisiert.
+   `makefile` nutzt `v1.14.5`. Beide werden jetzt von Renovate **gemeinsam**
+   aktualisiert (ein MR, beide Dateien).
 
 ## Zeitplan anpassen
 
 - Renovate-Zeitpunkt: `spec.schedule` in
-  `platform/automation/renovate/cronjob.yaml` (Standard: Montag 03:00).
+  `platform/automation/renovate/cronjob.yaml` (Standard: täglich 03:00).
 - Snapshot-Intervall: `spec.cron` in
   `infrastructure/storage/longhorn/recurring-jobs.yaml`.

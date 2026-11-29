@@ -5,9 +5,9 @@ metadata:
   labels:
     app.kubernetes.io/name: renovate
 spec:
-  # Montag 03:00. Renovate liest die Konfiguration aus renovate.json im Repo-Root.
+  # Jede Nacht 03:00. Renovate liest die Konfiguration aus renovate.json im Repo-Root.
   # Manuell anstossen:  make renovate-run
-  schedule: "0 3 * * 1"
+  schedule: "0 3 * * *"
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 2
   failedJobsHistoryLimit: 3

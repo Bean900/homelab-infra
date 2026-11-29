@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: install status setup-node1 setup-node2 setup-talos gitops-init gitops-patch get-argocd-password init-security sops-encrypt sops-decrypt traefik-secret longhorn-secret shutdown-cluster export-secrets join-worker join-controlplane power-manager-secret burst-on burst-off burst-auto burst-status burst-diagnose renovate-secret renovate-run
+.PHONY: install status setup-node1 setup-node2 setup-talos gitops-init gitops-patch get-argocd-password init-security sops-encrypt sops-decrypt traefik-secret longhorn-secret shutdown-cluster export-secrets join-worker join-controlplane power-manager-secret burst-on burst-off burst-auto burst-status burst-diagnose renovate-secret renovate-run talos-upgrade
 
 # Node & Cluster Configuration
 # Echte IP des Control-Plane-Nodes. Sie dient als Cluster-Endpoint (:6443) und fuer Talos (:50000/trustd).
@@ -457,7 +457,7 @@ renovate-secret:
 		rm -f "$$OUT_FILE.tmp"; echo "❌ Error during SOPS encryption."; exit 1; \
 	fi
 
-# Renovate manuell anstossen (statt auf den Montags-CronJob zu warten).
+# Renovate manuell anstossen (statt auf den naechtlichen CronJob zu warten).
 # Eindeutiger Job-Name + Aufraeumen alter manueller Jobs -> beliebig oft wiederholbar.
 renovate-run:
 	@echo "🔍 Checking for kubeconfig at $(KUBECONFIG)..."
@@ -471,6 +471,36 @@ renovate-run:
 	echo "🚀 Starte Renovate-Job $$JOB ..."; \
 	kubectl --kubeconfig=$(KUBECONFIG) -n renovate create job "$$JOB" --from=cronjob/renovate >/dev/null; \
 	echo "👉 Logs: kubectl --kubeconfig=$(KUBECONFIG) -n renovate logs job/$$JOB -f"
+
+# ==========================================
+# T A L O S   U P G R A D E   (OS, Node-Reboot)
+# ==========================================
+
+# Renovate aktualisiert TALOS_VERSION automatisch (MR + Merge). Der Merge allein
+# aendert NUR die Versionsreferenz im Repo - die NODES selbst werden damit NICHT
+# upgegradet. Dieser Target fuehrt das eigentliche OS-Upgrade aus:
+#   talosctl upgrade --image factory.talos.dev/installer-secureboot/<schematic>:<version>
+#
+# WICHTIG:
+#  - Single-Control-Plane -> kurzer Cluster-Ausfall waehrend des Reboots.
+#  - --drain=false, weil auf dem CP-Node alle Always-on-Workloads laufen (Drain wuerde haengen).
+#  - Rollback im Notfall:  talosctl rollback --nodes <ip>
+talos-upgrade:
+	@command -v talosctl >/dev/null 2>&1 || { echo "❌ Error: 'talosctl' is not installed."; exit 1; }
+	@[ -f "$(TALOSCONFIG)" ] || { echo "❌ Error: talosconfig not found at $(TALOSCONFIG)! Run 'make setup-talos' first."; exit 1; }
+	@echo "⬆️  Upgrade Control-Plane $(CONTROL_PLANE_IP) auf Talos $(TALOS_VERSION)..."
+	talosctl --talosconfig=$(TALOSCONFIG) upgrade \
+		--nodes $(CONTROL_PLANE_IP) \
+		--image factory.talos.dev/installer-secureboot/$(SCHEMATIC_ID):$(TALOS_VERSION) \
+		--drain=false --wait
+	@echo "🩺 Warte, bis der Control-Plane wieder gesund ist..."
+	talosctl --talosconfig=$(TALOSCONFIG) --nodes $(CONTROL_PLANE_IP) health
+	@echo "⬆️  Upgrade Worker $(NODE_IP) (falls erreichbar)..."
+	-@talosctl --talosconfig=$(TALOSCONFIG) upgrade \
+		--nodes $(NODE_IP) \
+		--image factory.talos.dev/installer-secureboot/$(SCHEMATIC_ID):$(TALOS_VERSION) \
+		--drain=false --wait
+	@echo "✅ Talos-Upgrade abgeschlossen. (Falls der Worker aus war: spaeter erneut 'make talos-upgrade'.)"
 
 shutdown-cluster:
 	@echo "⚠️ WARNING: This will shut down the ENTIRE cluster (nipogi first, then $(CONTROL_PLANE_IP))!"
