@@ -6,8 +6,15 @@ namespace: traefik
 # Zusätzliche, handgeschriebene Resources (Dashboard-Absicherung)
 resources:
   - middleware-basic-auth.yaml
+  - middleware-lan-allowlist.yaml
+  - middleware-security-headers.yaml
+  - middleware-rate-limit.yaml
+  - middleware-redirect-to-https.yaml
+  - tlsoption-default.yaml
+  - ingressroute-web-redirect.yaml
   - ingressroute-dashboard.yaml
-  - certificate-lab-wildcard.yaml  
+  - certificate-lab-wildcard.yaml
+  - networkpolicy.yaml
 
 # ksops entschlüsselt secret-traefik-auth.enc.yaml zur Build-Zeit
 # und generiert daraus das Klartext-Secret "traefik-auth"

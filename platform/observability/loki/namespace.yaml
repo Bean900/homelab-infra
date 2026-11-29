@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: loki
+  labels:
+    # promtail (DaemonSet) liest hostPath /var/log/pods als root -> baseline noetig.
+    pod-security.kubernetes.io/enforce: baseline

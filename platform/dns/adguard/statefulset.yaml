@@ -22,15 +22,22 @@ spec:
       initContainers:
       - name: copy-config
         image: busybox:1.38
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: ["ALL"]
         command:
         - sh
         - -c
         - |
-          echo "Kopiere AdGuardHome.yaml aus dem GitOps-Secret in das PVC..."
-          cp /tmp/secret/AdGuardHome.yaml /opt/adguardhome/conf/AdGuardHome.yaml
-          
-          # WICHTIG: AdGuard benötigt Schreibrechte auf diese Datei!
-          chmod 644 /opt/adguardhome/conf/AdGuardHome.yaml
+          if [ ! -f /opt/adguardhome/conf/AdGuardHome.yaml ]; then
+            echo "Kopiere initiale AdGuardHome.yaml aus dem GitOps-Secret in das PVC..."
+            cp /tmp/secret/AdGuardHome.yaml /opt/adguardhome/conf/AdGuardHome.yaml
+            # WICHTIG: AdGuard benötigt Schreibrechte auf diese Datei!
+            chmod 644 /opt/adguardhome/conf/AdGuardHome.yaml
+          else
+            echo "AdGuardHome.yaml existiert bereits auf dem PVC - UI-Konfiguration bleibt erhalten."
+          fi
         volumeMounts:
         - name: adguard-secret-volume
           mountPath: /tmp/secret
@@ -40,6 +47,28 @@ spec:
       containers:
       - name: adguard
         image: adguard/adguardhome:v0.107.80
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: ["ALL"]
+            add: ["NET_BIND_SERVICE"]
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 384Mi
+        readinessProbe:
+          tcpSocket:
+            port: web
+          periodSeconds: 10
+          failureThreshold: 3
+        livenessProbe:
+          tcpSocket:
+            port: web
+          periodSeconds: 30
+          failureThreshold: 3
         ports:
         - containerPort: 53 
           name: dns-udp  

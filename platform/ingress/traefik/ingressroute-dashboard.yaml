@@ -13,5 +13,7 @@ spec:
         - name: api@internal
           kind: TraefikService
       middlewares:
+        - name: lan-allowlist
+        - name: security-headers
         - name: traefik-dashboard-auth
   tls: {}

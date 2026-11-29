@@ -1,0 +1,26 @@
+# Loki SingleBinary (fuer einen kleinen Homelab-Cluster ausreichend).
+# fullnameOverride: loki -> der Service heisst "loki" (Port 3100), darauf zeigen
+# promtail (push) und Grafana (datasource).
+
+deploymentMode: SingleBinary
+fullnameOverride: loki
+
+loki:
+  commonConfig:
+    replication_factor: 1
+  storage:
+    type: filesystem
+
+singleBinary:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+  persistence:
+    enabled: true
+    storageClass: longhorn
+    size: 5Gi

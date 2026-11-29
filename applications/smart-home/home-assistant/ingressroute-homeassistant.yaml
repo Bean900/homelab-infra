@@ -11,5 +11,27 @@ spec:
       services:
         - name: home-assistant
           port: 8123
+      middlewares:
+        - name: home-assistant-lan-allowlist
+        - name: home-assistant-security-headers
   tls:
     secretName: homeassistant-tls
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: home-assistant-public
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`ha.theuer.me`)
+      kind: Rule
+      services:
+        - name: home-assistant
+          port: 8123
+      middlewares:
+        - name: home-assistant-rate-limit
+        - name: home-assistant-security-headers
+  tls:
+    secretName: ha-theuer-me-tls

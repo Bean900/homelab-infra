@@ -3,4 +3,7 @@ kind: Kustomization
 namespace: argocd
 resources:
   - certificate-argocd.yaml
+  - middleware-lan-allowlist.yaml
+  - middleware-security-headers.yaml
   - ingressroute-argocd.yaml
+  - networkpolicy.yaml

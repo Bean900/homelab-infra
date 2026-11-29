@@ -1,0 +1,21 @@
+# Catch-All-Route auf dem HTTP-EntryPoint (Port 80): leitet alles auf HTTPS um,
+# AUSSER dem Let's-Encrypt/.well-known/acme-challenge-Pfad. Den beantwortet
+# cert-manager's HTTP-01-Solver direkt ueber Port 80 -> so funktioniert die
+# Zertifikats-Ausstellung fuer ha.theuer.me trotz globaler HTTPS-Umleitung.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: web-redirect
+  namespace: traefik
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: PathPrefix(`/`) && !PathPrefix(`/.well-known/acme-challenge/`)
+      priority: 1000
+      middlewares:
+        - name: redirect-to-https
+      services:
+        - name: noop@internal
+          kind: TraefikService

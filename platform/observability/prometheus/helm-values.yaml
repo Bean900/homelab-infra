@@ -1,0 +1,94 @@
+# kube-prometheus-stack: Prometheus + Alertmanager + Prometheus-Operator +
+# Node-Exporter + kube-state-metrics + Standard-Alert-Regeln.
+# Dimensionierung fuer 16 GB RAM Node (HP260G4). Grafana ist hier deaktiviert
+# und laeuft als eigene App in platform/observability/grafana.
+
+grafana:
+  enabled: false
+
+# Admission-Webhooks deaktiviert: deren Helm-Hooks (self-signed Zertifikate) sind unter
+# Argo CD + ServerSideApply fehleranfaellig. Der Operator validiert Rules weiterhin selbst.
+prometheusOperator:
+  admissionWebhooks:
+    enabled: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+
+# Talos fuehrt etcd/scheduler/controller-manager als Static-Pods ohne die von
+# kube-prometheus erwarteten kube-system-Endpoints -> Scrapes/Rules deaktivieren.
+kubeEtcd:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+
+defaultRules:
+  create: true
+  rules:
+    etcd: false
+    kubeControllerManager: false
+    kubeSchedulerAlerting: false
+    kubeSchedulerRecording: false
+
+prometheus:
+  prometheusSpec:
+    retention: 15d
+    retentionSize: 8GB
+    # Alle ServiceMonitors/PodMonitors in allen Namespaces einsammeln (z.B. Traefik).
+    # Fuer einen kleinen Homelab-Cluster ist das einfacher als Label-basierte Selektion.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorSelector: {}
+    podMonitorSelector: {}
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: longhorn
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 10Gi
+    resources:
+      requests:
+        cpu: 200m
+        memory: 1Gi
+      limits:
+        cpu: "1"
+        memory: 2Gi
+
+alertmanager:
+  enabled: true
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 256Mi
+    # Standard-Route -> "null"-Receiver (Alerts feuern lokal, kein externer Empfaenger).
+    # Push-Empfaenger (ntfy/Telegram/Discord) nachtraeglich konfigurieren: siehe docs/OBSERVABILITY.md
+
+prometheus-node-exporter:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 64Mi
+    limits:
+      cpu: 100m
+      memory: 128Mi

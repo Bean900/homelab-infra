@@ -69,7 +69,9 @@ charts/
 # =========================
 # Secret / Sensitive files
 # =========================
-*\secret.yaml
+**/secret.yaml
+secret.yaml
+platform/dns/adguard/AdGuardHome.yaml
 # Python
 __pycache__/
 *.pyc

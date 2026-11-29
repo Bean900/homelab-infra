@@ -8,6 +8,7 @@ resources:
   - rbac.yaml
   - talos-serviceaccount.yaml
   - deployment.yaml
+  - networkpolicy.yaml
 
 # Home-Assistant-Token (SOPS). Erzeugen/ersetzen mit:  make power-manager-secret
 generators:

@@ -1,0 +1,9 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: longhorn-lan-allowlist
+  namespace: longhorn-system
+spec:
+  ipAllowList:
+    sourceRange:
+      - 192.168.178.0/24

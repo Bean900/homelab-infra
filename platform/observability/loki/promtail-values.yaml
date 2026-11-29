@@ -1,0 +1,14 @@
+# Promtail DaemonSet: sammelt Container-Logs (hostPath /var/log/pods) und
+# schickt sie an Loki (SingleBinary im selben Namespace).
+
+config:
+  clients:
+    - url: http://loki:3100/loki/api/v1/push
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi

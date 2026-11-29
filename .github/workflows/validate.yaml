@@ -1,0 +1,64 @@
+# Minimaler CI-Safety-Net fuer Renovate-Auto-Merges:
+# 1) kubeconform validiert alle handgeschriebenen Kubernetes-Manifeste (Schema + Syntax).
+# 2) kustomize build validiert die reinen Kustomize-Dirs (ohne helmCharts/ksops),
+#    um kaputte Referenzen/ConfigMap-Generatoren frueh zu erkennen.
+#
+# Fuer einen vollstaendigen Build inkl. Helm-Charts + SOPS-Entschluesselung:
+#   * Repo-Secret "SOPS_AGE_KEY" anlegen (Inhalt von ~/.config/sops/age/keys.txt).
+#   * ksops als Kustomize-Exec-Plugin einrichten (analog Argo CD repo-server).
+# Als Required Status Check auf main setzen (Branch Protection), damit fehlerhafte
+# Renovate-MRs nicht ungeprueft gemerged werden.
+
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install kubeconform
+        run: |
+          V=$(curl -s https://api.github.com/repos/yannh/kubeconform/releases/latest | grep -oP '"tag_name":\s*"\K[^"]+')
+          curl -sL "https://github.com/yannh/kubeconform/releases/download/${V}/kubeconform-linux-amd64.tar.gz" | tar xz
+          sudo mv kubeconform /usr/local/bin/
+
+      - name: Install kustomize
+        run: |
+          curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash
+          sudo mv kustomize /usr/local/bin/
+
+      # kubeconform: built-in K8s-Ressourcen strikt validieren, CRDs (Traefik,
+      # cert-manager, Longhorn, ArgoCD, ...) fehlen lokal -> ignorieren.
+      - name: Validate manifests (kubeconform)
+        run: |
+          find cluster applications infrastructure platform \
+            -name '*.yaml' \
+            ! -name '*.enc.yaml' \
+            ! -name 'kustomization.yaml' \
+            ! -name 'ksops-generator.yaml' \
+            ! -name 'secret-generator.yaml' \
+            ! -name 'helm-values.yaml' \
+            ! -name 'promtail-values.yaml' \
+            -print0 | xargs -0 -r kubeconform -strict -ignore-missing-schemas -summary
+
+      # Reine Kustomize-Dirs bauen (ohne Helm-Charts und ohne ksops-Secrets).
+      - name: kustomize build (non-helm, non-ksops)
+        run: |
+          set -e
+          for d in $(find cluster applications infrastructure platform -name kustomization.yaml -not -path '*/.git/*' -printf '%h\n' | sort); do
+            if grep -qE 'helmCharts:|ksops-generator|secret-generator' "$d/kustomization.yaml"; then
+              echo "SKIP  $d  (helmCharts/ksops)"
+              continue
+            fi
+            echo "BUILD $d"
+            kustomize build "$d" >/dev/null
+          done

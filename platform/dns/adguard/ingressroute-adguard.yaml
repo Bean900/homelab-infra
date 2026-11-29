@@ -12,5 +12,8 @@ spec:
       services:
         - name: adguard-web     # Name eures bestehenden ClusterIP-Service für die Web-UI
           port: 80
+      middlewares:
+        - name: adguard-lan-allowlist
+        - name: adguard-security-headers
   tls:
     secretName: adguard-tls

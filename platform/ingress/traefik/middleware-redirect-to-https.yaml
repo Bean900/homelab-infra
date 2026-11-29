@@ -1,0 +1,12 @@
+# Leitet jeden unverschluesselten HTTP-Request auf HTTPS um.
+# Wird nur von der Catch-All-Route in ingressroute-web-redirect.yaml verwendet,
+# die den ACME-Challenge-Pfad explizit ausnimmt (sonst bricht cert-manager HTTP-01).
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-to-https
+  namespace: traefik
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true

@@ -5,11 +5,16 @@ metadata:
   namespace: argocd
 spec:
   description: Platform workloads
+  # Kein 'sourceRepos: *' -> nur dieses Repo (verhindert Deployment aus beliebigen Git-Quellen).
   sourceRepos:
-    - '*'
+    - 'https://github.com/Bean900/homelab-infra.git'
+  # Nur der lokale Cluster. Namespace '*' bleibt, weil platform-Apps ueber viele Namespaces
+  # (traefik, cert-manager, adguard, prometheus, grafana, loki, ...) deployen.
   destinations:
     - namespace: '*'
-      server: '*'
+      server: https://kubernetes.default.svc
+  # Platform-Apps installieren Helm-Charts inkl. CRDs (traefik, cert-manager, kube-prometheus-stack)
+  # und erzeugen clusterweite Ressourcen (ClusterIssuer, RBAC). Daher bleibt der Whitelist '*'.
   clusterResourceWhitelist:
     - group: '*'
       kind: '*'

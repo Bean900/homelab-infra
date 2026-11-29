@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: grafana
+
+resources:
+  - namespace.yaml
+  - certificate-grafana.yaml
+  - middlewares.yaml
+  - ingressroute-grafana.yaml
+
+# ksops entschluesselt secret-grafana-admin.enc.yaml (admin-user/admin-password)
+generators:
+  - ksops-generator.yaml
+
+helmCharts:
+  - name: grafana
+    repo: https://grafana.github.io/helm-charts
+    version: "8.8.5"
+    releaseName: grafana
+    namespace: grafana
+    valuesFile: helm-values.yaml

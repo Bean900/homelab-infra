@@ -16,7 +16,7 @@ Details, setup order and operation: **[docs/POWER-MANAGEMENT.md](docs/POWER-MANA
 - `talos/` - Talos machine config patches (`patch.yaml` = HP, `patch-nipogi.yaml` = nipogi worker); generated configs are SOPS-encrypted
 - `cluster/` - Argo CD root app + ApplicationSets (one per layer)
 - `infrastructure/` - kube-vip, Longhorn, metrics-server
-- `platform/` - Traefik, cert-manager, AdGuard, power-manager, Renovate (auto-updates)
+- `platform/` - Traefik, cert-manager, AdGuard, power-manager, Renovate (auto-updates), Observability (Prometheus + Grafana + Loki)
 - `applications/` - Minecraft, Home Assistant
 
 Every directory two levels below `infrastructure/`, `platform/` and `applications/` becomes one Argo CD application
@@ -29,6 +29,22 @@ merged Minor/Patch-Updates selbst; Major-Updates bleiben als offener MR stehen.
 Als Sicherheitsnetz laufen Longhorn-Snapshots der PVCs alle 6 h auf dem Server.
 
 → Einrichtung & Details: **[docs/AUTOMATED-UPDATES.md](docs/AUTOMATED-UPDATES.md)**
+
+## Observability
+
+Prometheus (+ Alertmanager, Node-Exporter, kube-state-metrics), Grafana und Loki
+(+ Promtail) laufen in `platform/observability/`. Grafana ist nur intern unter
+`grafana.lab` erreichbar.
+
+→ Zugriff, Dashboards & Alerting: **[docs/OBSERVABILITY.md](docs/OBSERVABILITY.md)**
+
+## Internet-Exposition & Sicherheit
+
+Der Server ist aus dem Internet erreichbar (DynDNS `theuer.me`, Home Assistant auf
+`ha.theuer.me`). Admin-UIs sind strikt aufs LAN begrenzt (Traefik `ipAllowList`).
+
+→ Was abgesichert wurde und welche manuellen Schritte noch noetig sind:
+**[docs/SECURITY-HARDENING.md](docs/SECURITY-HARDENING.md)**
 
 ## Quick start (from scratch)
 

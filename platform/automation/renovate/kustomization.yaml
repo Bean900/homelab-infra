@@ -6,6 +6,7 @@ namespace: renovate
 resources:
   - namespace.yaml
   - cronjob.yaml
+  - networkpolicy.yaml
 
 # GitHub-PAT als SOPS-Secret. Erzeugen/ersetzen mit:  make renovate-secret
 generators:

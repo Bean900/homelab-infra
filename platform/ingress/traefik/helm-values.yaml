@@ -17,20 +17,18 @@ resources:
     memory: 128Mi
   limits:
     cpu: 500m
-    memory: 256Mi
+    memory: 512Mi
 
 # --- Entrypoints -------------------------------------------------
 ports:
   web:
     port: 8000
     exposedPort: 80
-    # HTTP wird immer auf HTTPS umgeleitet
-    http:
-      redirections:
-        entryPoint:
-          to: websecure
-          scheme: https
-          permanent: true
+    # HTTP -> HTTPS-Umleitung NICHT ueber EntryPoint-Redirect: der wuerde auch den
+    # cert-manager HTTP-01-Challenge (ha.theuer.me) auf Port 80 umleiten und damit die
+    # Zertifikats-Ausstellung brechen. Die Umleitung uebernimmt stattdessen die Middleware
+    # "redirect-to-https" + IngressRoute (ingressroute-web-redirect.yaml), die den
+    # ACME-Challenge-Pfad explizit ausnimmt.
   websecure:
     port: 8443
     exposedPort: 443
@@ -46,6 +44,10 @@ tlsStore:
 service:
   spec:
     type: LoadBalancer
+    # Local erhaelt die echte Client-IP (kein kube-proxy SNAT) -> noetig fuer
+    # ipAllowList (LAN-only Admin-UIs), Rate-Limiting und Home Assistant ip_ban.
+    # Beide Traefik-Replicas laufen auf HP260G4 (dort liegt auch die kube-vip-VIP).
+    externalTrafficPolicy: Local
   annotations:
     kube-vip.io/loadbalancerIPs: "192.168.178.100"
 
@@ -79,3 +81,7 @@ metrics:
     addEntryPointsLabels: true
     addRoutersLabels: true
     addServicesLabels: true
+    # ServiceMonitor im traefik-Namespace -> wird vom Prometheus-Operator (kube-prometheus-stack)
+    # ueber den Default-Selector (alle Namespaces) automatisch eingesammelt.
+    serviceMonitor:
+      enabled: true

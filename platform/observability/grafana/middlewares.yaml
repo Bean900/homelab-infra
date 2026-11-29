@@ -1,0 +1,25 @@
+# Grafana ist eine Admin-UI -> nur aus dem LAN erreichbar.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: grafana-lan-allowlist
+  namespace: grafana
+spec:
+  ipAllowList:
+    sourceRange:
+      - 192.168.178.0/24
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: grafana-security-headers
+  namespace: grafana
+spec:
+  headers:
+    stsSeconds: 31536000
+    stsIncludeSubdomains: true
+    forceSTSHeader: true
+    contentTypeNosniff: true
+    browserXssFilter: true
+    referrerPolicy: "strict-origin-when-cross-origin"
+    customFrameOptionsValue: "SAMEORIGIN"

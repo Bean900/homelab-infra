@@ -1,0 +1,9 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: argocd-lan-allowlist
+  namespace: argocd
+spec:
+  ipAllowList:
+    sourceRange:
+      - 192.168.178.0/24

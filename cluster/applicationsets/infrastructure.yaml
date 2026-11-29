@@ -5,11 +5,15 @@ metadata:
   namespace: argocd
 spec:
   description: Infrastructure workloads
+  # Kein 'sourceRepos: *' -> nur dieses Repo (verhindert Deployment aus beliebigen Git-Quellen).
   sourceRepos:
-    - '*'
+    - 'https://github.com/Bean900/homelab-infra.git'
+  # Nur der lokale Cluster. Namespace '*' bleibt, weil infrastructure-Apps in kube-system
+  # (kube-vip, metrics-server) und longhorn-system deployen.
   destinations:
     - namespace: '*'
-      server: '*'
+      server: https://kubernetes.default.svc
+  # Infrastructure-Apps installieren Longhorn (inkl. CRDs) und kube-vip-RBAC -> Whitelist '*'.
   clusterResourceWhitelist:
     - group: '*'
       kind: '*'

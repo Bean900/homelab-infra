@@ -21,6 +21,13 @@ spec:
       # 120s: Server speichert die Welt und beendet sich sauber (SIGTERM -> "stop"),
       # wichtig beim Herunterfahren von nipogi (Drain).
       terminationGracePeriodSeconds: 120
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       # nipogi ist mit homelab.lab/burst=true:NoSchedule getainted -> Opt-in per Toleration.
       tolerations:
         - key: homelab.lab/burst
@@ -40,8 +47,13 @@ spec:
                       - burst
       containers:
         - name: minecraft
-          image: itzg/minecraft-server:latest
+          image: itzg/minecraft-server:java25
           imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           ports:
             - name: minecraft
               containerPort: 25565
@@ -61,6 +73,20 @@ spec:
               value: "La ToNi winter 2026"
             - name: ENABLE_RCON
               value: "false"
+            - name: ONLINE_MODE
+              value: "TRUE"
+            - name: ENABLE_WHITELIST
+              value: "TRUE"
+            - name: ENFORCE_WHITELIST
+              value: "TRUE"
+            - name: WHITELIST
+              value: "Bean900,Laxsw,Tiefkuehlfritten"
+            - name: OPS
+              value: "Bean900"
+            - name: UID
+              value: "1000"
+            - name: GID
+              value: "1000"
           resources:
             requests:
               cpu: 500m
@@ -89,6 +115,8 @@ spec:
             - name: server-icon-mount
               mountPath: /data/server-icon.png
               subPath: server-icon.png
+            - name: tmp
+              mountPath: /tmp
       volumes:
         - name: minecraft-data
           persistentVolumeClaim:
@@ -96,3 +124,5 @@ spec:
         - name: server-icon-mount
           configMap:
             name: minecraft-server-icon
+        - name: tmp
+          emptyDir: {}

@@ -1,0 +1,57 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: power-manager
+  namespace: power-manager
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: power-manager
+  policyTypes:
+    - Ingress
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: home-assistant
+      ports:
+        - protocol: TCP
+          port: 8123
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: minecraft
+      ports:
+        - protocol: TCP
+          port: 25565
+    # Kubernetes API + Talos API (HP & nipogi) + Home Assistant hostNetwork IP
+    - to:
+        - ipBlock:
+            cidr: 192.168.178.101/32
+      ports:
+        - protocol: TCP
+          port: 6443
+        - protocol: TCP
+          port: 8123
+        - protocol: TCP
+          port: 50000
+    - to:
+        - ipBlock:
+            cidr: 192.168.178.102/32
+      ports:
+        - protocol: TCP
+          port: 50000
+    # ClusterIP fuer Kubernetes API (10.96.0.1) + GitHub Release Download (fetch-talosctl)
+    - ports:
+        - protocol: TCP
+          port: 443

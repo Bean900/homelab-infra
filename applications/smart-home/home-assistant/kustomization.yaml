@@ -9,7 +9,9 @@ resources:
   - deployment.yaml
   - service.yaml
   - certificate-homeassistant.yaml
+  - middlewares.yaml
   - ingressroute-homeassistant.yaml
+  - networkpolicy.yaml
 
 # Start-Konfiguration (wird nur beim allerersten Start ins PVC kopiert, danach gehoert die Datei Home Assistant)
 configMapGenerator:

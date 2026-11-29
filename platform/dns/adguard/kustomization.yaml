@@ -1,7 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-namespace: network
+namespace: adguard
 
 resources:
 - namespace.yaml
@@ -9,7 +9,9 @@ resources:
 - statefulset.yaml
 - pvcs.yaml
 - certificate-adguard.yaml
+- middlewares.yaml
 - ingressroute-adguard.yaml
+- networkpolicy.yaml
 
 generators:
 - secret-generator.yaml     

@@ -85,9 +85,15 @@
       "labels": ["automerge"]
     },
     {
-      "description": "Minecraft image is intentionally :latest; the game version is tracked separately via VERSION",
+      "description": "Minecraft image uses the rolling :java25 tag (not pinned); the game version is tracked separately via VERSION",
       "matchPackageNames": ["itzg/minecraft-server"],
       "enabled": false
+    },
+    {
+      "description": "grafana/loki: OSS chart stays on 6.x (7.x is GEL/Enterprise-focused)",
+      "matchDatasources": ["helm"],
+      "matchPackageNames": ["loki"],
+      "allowedVersions": "<7.0.0"
     },
     {
       "description": "Minecraft game version updates always open an MR immediately for manual review",

@@ -13,6 +13,8 @@ spec:
         - name: longhorn-frontend
           port: 80
       middlewares:
+        - name: longhorn-lan-allowlist
+        - name: longhorn-security-headers
         - name: longhorn-dashboard-auth
   tls:
     secretName: longhorn-tls
