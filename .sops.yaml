@@ -1,6 +1,6 @@
 creation_rules:
   - path_regex: .*(yaml|yml|kubeconfig|talosconfig)
-    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxEncryptionSecret|id|token)$
+    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
     key_groups:
       - age:
           - "age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5"

@@ -228,7 +228,7 @@ init-security:
 	fi; \
 	echo "✅ Extracted public key: $$PUBKEY"; \
 	echo "⚙️ Creating .sops.yaml..."; \
-	printf "creation_rules:\n  - path_regex: .*(yaml|yml|kubeconfig|talosconfig)$$\n    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxEncryptionSecret|id|token)$$\n    key_groups:\n      - age:\n          - \"%s\"\n" "$$PUBKEY" > .sops.yaml
+	printf "creation_rules:\n  - path_regex: .*(yaml|yml|kubeconfig|talosconfig)$$\n    encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$$\n    key_groups:\n      - age:\n          - \"%s\"\n" "$$PUBKEY" > .sops.yaml
 	
 	@echo "🎉 Security setup complete! Key saved to $(SOPS_AGE_KEY) and .sops.yaml created."
 
