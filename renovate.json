@@ -1,18 +1,38 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "timezone": "Europe/Berlin",
   "baseBranchPatterns": ["main"],
   "gitAuthor": "Renovate Bot <renovate@homelab.lab>",
   "dependencyDashboard": { "autoclose": true },
   "ignorePaths": ["**/*.enc.yaml", "tmp/**"],
   "rangeStrategy": "bump",
   "rebaseWhen": "conflicted",
-  "automerge": true,
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 10,
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "automerge": true,
+    "minimumReleaseAge": null,
+    "labels": ["security", "automerge"]
+  },
+  "automerge": false,
   "automergeType": "pr",
   "platformAutomerge": false,
   "ignoreTests": true,
   "kubernetes": {
     "managerFilePatterns": ["/\\.yaml$/"]
+  },
+  "customDatasources": {
+    "minecraft": {
+      "defaultRegistryUrlTemplate": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+      "format": "json",
+      "transformTemplates": [
+        "{\"releases\": versions[type = 'release'].{\"version\": id, \"releaseTimestamp\": releaseTime}}"
+      ]
+    }
   },
   "packageRules": [
     {
@@ -21,33 +41,60 @@
       "enabled": false
     },
     {
+      "description": "Pin container image digests for reproducible builds and CVE rebuild tracking",
+      "matchDatasources": ["docker"],
+      "pinDigests": true
+    },
+    {
+      "description": "Initial digest pinning of already-deployed tags merges without 3-day wait",
+      "matchUpdateTypes": ["pinDigest"],
+      "minimumReleaseAge": null,
+      "automerge": true,
+      "labels": ["automerge"]
+    },
+    {
       "description": "Major updates stay as open PRs for manual review",
       "matchUpdateTypes": ["major"],
       "automerge": false,
       "addLabels": ["major"]
     },
     {
-      "description": "Minor/patch/digest updates are auto-merged",
+      "description": "Minor/patch/digest updates are auto-merged (after minimumReleaseAge)",
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true,
       "addLabels": ["automerge"]
     },
     {
+      "description": "Pre-1.0 (0.x) minor bumps (e.g. kube-vip, AdGuard) may contain breaking changes -> manual review",
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "/^v?0\\./",
+      "automerge": false,
+      "labels": ["manual-review"]
+    },
+    {
+      "description": "Home Assistant uses CalVer (YYYY.M.PATCH): monthly minor drops require manual review, patches auto-merge",
+      "matchPackageNames": ["ghcr.io/home-assistant/home-assistant"],
+      "matchUpdateTypes": ["minor"],
+      "automerge": false,
+      "labels": ["manual-review"]
+    },
+    {
       "description": "Low-risk init-container images auto-merge on every bump",
       "matchPackageNames": ["busybox", "curlimages/curl", "python", "viaductoss/ksops"],
       "automerge": true,
-      "addLabels": ["automerge"]
+      "labels": ["automerge"]
     },
     {
-      "description": "Minecraft image is intentionally :latest; the game version is managed manually",
+      "description": "Minecraft image is intentionally :latest; the game version is tracked separately via VERSION",
       "matchPackageNames": ["itzg/minecraft-server"],
       "enabled": false
     },
     {
-      "description": "Renovate updates its own runner image",
-      "matchPackageNames": ["renovate/renovate"],
-      "automerge": true,
-      "addLabels": ["automerge"]
+      "description": "Minecraft game version updates always open an MR immediately for manual review",
+      "matchPackageNames": ["minecraft"],
+      "automerge": false,
+      "minimumReleaseAge": null,
+      "labels": ["minecraft"]
     },
     {
       "description": "ArgoCD version is managed by the regex manager below (avoid duplicate kustomize PR)",
@@ -84,6 +131,17 @@
       "depNameTemplate": "argoproj/argo-cd",
       "extractVersionTemplate": "^v(?<version>.*)$",
       "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Minecraft Java Edition version in StatefulSet env (Mojang version manifest)",
+      "managerFilePatterns": ["/^applications/games/minecraft/statefulset\\.yaml$/"],
+      "matchStrings": [
+        "- name:\\s*VERSION\\r?\\n\\s*value:\\s*\"?(?<currentValue>[0-9]+\\.[0-9]+(?:\\.[0-9]+)?)\"?"
+      ],
+      "depNameTemplate": "minecraft",
+      "datasourceTemplate": "custom.minecraft",
+      "versioningTemplate": "semver-coerced"
     }
   ]
 }

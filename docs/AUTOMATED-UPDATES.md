@@ -30,20 +30,34 @@ kümmern musst — mit einem lokalen Backup als Sicherheitsnetz.
 | Container-Images in Kubernetes-Manifesten | `kubernetes` | Home Assistant, AdGuard, kube-vip, busybox, curl, python, ksops |
 | Talos-Version (`makefile` + Power-Manager) | `regex` | `siderolabs/talos` |
 | Argo CD (`cluster/argo-cd/kustomization.yaml`) | `regex` | `argoproj/argo-cd` |
+| Minecraft-Spielversion (`applications/games/minecraft/statefulset.yaml`) | `regex` + `custom.minecraft` | `VERSION` (Mojang Manifest) |
 | Renovate selbst (CronJob-Image) | `kubernetes` | `renovate/renovate` |
 
-Bewusst **nicht** automatisiert:
+Bewusst **nicht** automatisiert (kein Auto-Merge / deaktiviert):
 
-- **Minecraft** (`itzg/minecraft-server:latest` + `VERSION`-Env): `:latest` ist
-  absichtlich gewählt; die eigentliche Spielversion (26.x) wird manuell gepflegt,
-  weil ein Update die Welt betreffen kann.
+- **Minecraft Container-Tag** (`itzg/minecraft-server:latest`): `:latest` bleibt
+  absichtlich unangetastet. Die eigentliche Spielversion (`VERSION`-Env, z. B. `26.3`)
+  wird über Mojangs Version-Manifest überwacht und öffnet bei neuen Releases
+  einen **offenen MR** (kein Auto-Merge, weil ein Update Welt/Clients betreffen kann).
 - **SOPS-verschlüsselte Dateien** (`*.enc.yaml`) werden ignoriert.
 
-## Auto-Merge-Regeln
+## Auto-Merge-Regeln & Sicherheits-Puffer
 
-- **Minor / Patch / Digest** → werden automatisch gemerged (kein Eingriff nötig).
-- **Major** (z. B. ArgoCD 3→4, Home Assistant 2026→2027) → Renovate lässt **einen
-  offenen MR pro Service** stehen, den du in Ruhe selbst mergen kannst.
+- **Minor / Patch / Digest** → werden nach **3 Tagen Wartezeit (`minimumReleaseAge`)**
+  automatisch gemerged (Schutz vor fehlerhaften `.0`-Releases und Supply-Chain-Angriffen).
+  Der MR wird sofort geöffnet (Status-Check `renovate/stability-days`), sodass du bei
+  dringenden Fixes jederzeit auch manuell sofort mergen kannst.
+- **Security-Alerts (`vulnerabilityAlerts` + `osvVulnerabilityAlerts`)** → umgehen die
+  3-Tage-Frist (`minimumReleaseAge: null`) und werden mit Label `security` sofort
+  auto-gemerged. *(Hinweis: GitHub/OSV-Advisories decken Sprach-Ökosysteme wie Python/Go/npm
+  ab, jedoch keine Container-Images, Helm-Charts oder GitHub-Releases — dort bleibt der
+  MR 3 Tage offen, bis du ihn manuell vorziehst oder der Auto-Merge greift.)*
+- **Major**, **`0.x`-Minor-Updates** (`kube-vip`, `adguardhome`) sowie **monatliche
+  Home-Assistant-Releases (`YYYY.M.0`)** → Renovate lässt einen offenen MR stehen,
+  den du in Ruhe selbst prüfst und mergst.
+- **Container-Digests (`pinDigests`)** → Container-Images werden per SHA256-Digest
+  gepinnt, sodass auch CVE-Rebuilds derselben Tag-Version (z. B. `python:3.13-alpine`,
+  `busybox:1.38`) als `digest`-Update erkannt und nach der Wartezeit übernommen werden.
 - Einige risikoarme Init-Container (`busybox`, `curl`, `python`, `ksops`) werden
   auch bei Major automatisch gemerged.
 

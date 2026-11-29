@@ -5,9 +5,10 @@ metadata:
   labels:
     app.kubernetes.io/name: renovate
 spec:
-  # Jede Nacht 03:00. Renovate liest die Konfiguration aus renovate.json im Repo-Root.
+  # Jede Nacht 03:00 (Europe/Berlin). Renovate liest die Konfiguration aus renovate.json im Repo-Root.
   # Manuell anstossen:  make renovate-run
   schedule: "0 3 * * *"
+  timeZone: Europe/Berlin
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 2
   failedJobsHistoryLimit: 3
@@ -36,9 +37,14 @@ spec:
               imagePullPolicy: IfNotPresent
               securityContext:
                 allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
                 capabilities:
                   drop: ["ALL"]
               env:
+                - name: HOME
+                  value: /tmp
+                - name: RENOVATE_BASE_DIR
+                  value: /tmp/renovate
                 - name: RENOVATE_PLATFORM
                   value: github
                 - name: RENOVATE_REPOSITORIES
@@ -54,6 +60,9 @@ spec:
                     secretKeyRef:
                       name: renovate-github
                       key: GITHUB_TOKEN
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
               resources:
                 requests:
                   cpu: 50m
@@ -61,3 +70,6 @@ spec:
                 limits:
                   cpu: "1"
                   memory: 1Gi
+          volumes:
+            - name: tmp
+              emptyDir: {}
