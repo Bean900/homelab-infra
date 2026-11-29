@@ -81,12 +81,16 @@ dns:
   parental_cache_size: 1048576
   cache_time: 30
   rewrites:
-    - domain: mtr.home
-      answer: 10.11.12.254
-    - domain: printer.home
-      answer: 10.11.12.123
-    - domain: desktop1.home
-      answer: 10.11.12.121
+    - domain: traefik.lab
+      answer: 192.168.178.100
+    - domain: argo.lab
+      answer: 192.168.178.100
+    - domain: longhorn.lab
+      answer: 192.168.178.100
+    - domain: adguard.lab
+      answer: 192.168.178.100
+    - domain: homeassistant.lab
+      answer: 192.168.178.100
   blocked_services: []
   upstream_timeout: 10s
   private_networks: []
