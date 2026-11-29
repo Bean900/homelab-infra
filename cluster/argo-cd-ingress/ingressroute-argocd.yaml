@@ -16,3 +16,23 @@ spec:
         - name: argocd-security-headers
   tls:
     secretName: argocd-argo-lab-tls
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: argocd-server-theuer-me
+  namespace: argocd
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`argo.theuer.me`)
+      kind: Rule
+      services:
+        - name: argocd-server
+          port: 80
+      middlewares:
+        - name: argocd-lan-allowlist
+        - name: argocd-security-headers
+  tls:
+    secretName: argocd-theuer-me-tls

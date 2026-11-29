@@ -17,3 +17,23 @@ spec:
         - name: adguard-security-headers
   tls:
     secretName: adguard-tls
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: adguard-theuer-me
+  namespace: adguard
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`adguard.theuer.me`)
+      kind: Rule
+      services:
+        - name: adguard-web
+          port: 80
+      middlewares:
+        - name: adguard-lan-allowlist
+        - name: adguard-security-headers
+  tls:
+    secretName: adguard-theuer-me-tls

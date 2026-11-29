@@ -18,3 +18,4 @@ configMapGenerator:
   - name: home-assistant-defaults
     files:
       - configuration.yaml=ha-configuration.yaml
+      - ha-http-storage.json=ha-http-storage.json

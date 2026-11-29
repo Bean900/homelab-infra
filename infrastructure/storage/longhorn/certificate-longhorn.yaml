@@ -10,3 +10,16 @@ spec:
     kind: ClusterIssuer
   dnsNames:
     - longhorn.lab
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: longhorn-theuer-me-tls
+  namespace: longhorn-system
+spec:
+  secretName: longhorn-theuer-me-tls
+  issuerRef:
+    name: letsencrypt-http01
+    kind: ClusterIssuer
+  dnsNames:
+    - longhorn.theuer.me

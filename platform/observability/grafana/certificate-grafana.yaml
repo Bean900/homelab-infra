@@ -10,3 +10,16 @@ spec:
     kind: ClusterIssuer
   dnsNames:
     - grafana.lab
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: grafana-theuer-me-tls
+  namespace: grafana
+spec:
+  secretName: grafana-theuer-me-tls
+  issuerRef:
+    name: letsencrypt-http01
+    kind: ClusterIssuer
+  dnsNames:
+    - grafana.theuer.me

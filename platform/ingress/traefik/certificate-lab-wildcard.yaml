@@ -13,3 +13,16 @@ spec:
   issuerRef:
     name: internal-ca
     kind: ClusterIssuer
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: traefik-theuer-me-tls
+  namespace: traefik
+spec:
+  secretName: traefik-theuer-me-tls
+  issuerRef:
+    name: letsencrypt-http01
+    kind: ClusterIssuer
+  dnsNames:
+    - traefik.theuer.me

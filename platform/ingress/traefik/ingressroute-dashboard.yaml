@@ -17,3 +17,24 @@ spec:
         - name: security-headers
         - name: traefik-dashboard-auth
   tls: {}
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: traefik-dashboard-theuer-me
+  namespace: traefik
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`traefik.theuer.me`)
+      kind: Rule
+      services:
+        - name: api@internal
+          kind: TraefikService
+      middlewares:
+        - name: lan-allowlist
+        - name: security-headers
+        - name: traefik-dashboard-auth
+  tls:
+    secretName: traefik-theuer-me-tls

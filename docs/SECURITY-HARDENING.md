@@ -6,9 +6,11 @@ bereits abgesichert ist und welche **manuellen Schritte** noch nötig sind.
 
 ## Bereits umgesetzt (per GitOps)
 
-* **Admin-UIs nur intern:** Argo CD (`argo.lab`), AdGuard (`adguard.lab`), Longhorn
-  (`longhorn.lab`), Traefik-Dashboard (`traefik.lab`) und Grafana (`grafana.lab`) sind
-  per Traefik-`ipAllowList` (192.168.178.0/24) aufs LAN begrenzt + Security-Header.
+* **Admin-UIs nur intern:** Argo CD (`argo.theuer.me`), AdGuard (`adguard.theuer.me`),
+  Longhorn (`longhorn.theuer.me`), Traefik-Dashboard (`traefik.theuer.me`) und Grafana
+  (`grafana.theuer.me`) sind per Traefik-`ipAllowList` (192.168.178.0/24) aufs LAN
+  begrenzt + Security-Header; Zertifikate kommen von Let's Encrypt. Die `.lab`-Routen
+  (internal-ca) bleiben als Fallback bestehen.
 * **Home Assistant** läuft öffentlich unter `ha.theuer.me` (Let's Encrypt) und zusätzlich
   intern unter `homeassistant.lab`. `ip_ban_enabled` + `login_attempts_threshold: 5`
   sind aktiv; die öffentliche Route hat ein Traefik-Rate-Limit.
@@ -42,11 +44,16 @@ Für Let's Encrypt HTTP-01 müssen **Port 80 und 443** von außen auf die VIP
 * Falls die FritzBox selbst Port 80/443 für ihre Weboberfläche nutzt: deren Port in der
   FritzBox ändern.
 
-### 2. Öffentliches DNS für `ha.theuer.me`
+### 2. Öffentliches DNS für die `.theuer.me`-Subdomains
 
-`ha.theuer.me` muss öffentlich auf die DynDNS-Adresse der FritzBox auflösen
-(z. B. CNAME `ha.theuer.me -> <dyndns-host>.theuer.me`). Ohne diesen Record schlägt
-HTTP-01 fehl.
+Alle öffentlichen Hosts müssen auf die DynDNS-Adresse der FritzBox auflösen
+(z. B. Wildcard `*.theuer.me -> <dyndns-host>.theuer.me` oder einzelne CNAMEs):
+
+* `ha.theuer.me` (Home Assistant, öffentlich)
+* `argo.theuer.me`, `adguard.theuer.me`, `longhorn.theuer.me`, `traefik.theuer.me`,
+  `grafana.theuer.me` (Admin-UIs, nur per `ipAllowList` aus dem LAN erreichbar)
+
+Ohne diese Records schlägt Let's Encrypt HTTP-01 fehl.
 
 ### 3. AdGuard neu aufsetzen + Passwort rotieren
 
@@ -73,6 +80,13 @@ In Home Assistant 2FA/MFA aktivieren (Einstellungen → Benutzer). Bei öffentli
 Erreichbarkeit ist das der wichtigste manuelle Schutz. Traefik setzt `X-Forwarded-For`
 sauber (echte Client-IP), daher sperrt `ip_ban` bei Fehlversuchen den echten Client,
 nicht den Proxy.
+
+> Hinweis Home Assistant 2026: Die HTTP-Proxy-Einstellungen (`use_x_forwarded_for`,
+> `trusted_proxies`, `ip_ban_enabled`, `login_attempts_threshold`) werden **nicht** mehr
+> aus `configuration.yaml`, sondern aus `.storage/http` gelesen (einmalige YAML-Migration,
+> danach wird YAML ignoriert). Der init-Container schreibt diese Datei beim Ersteinrichten
+> (`applications/smart-home/home-assistant/ha-http-storage.json`); bei einer bestehenden
+> Instanz lassen sich die Werte in der HA-UI (Einstellungen → System → Netzwerk) ändern.
 
 ### 5. NetworkPolicies: CNI beachten
 

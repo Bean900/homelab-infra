@@ -8,5 +8,20 @@ spec:
   dnsNames:
     - argo.lab
   issuerRef:
-    name: internal-ca           
+    name: internal-ca
     kind: ClusterIssuer
+---
+# Öffentliches Zertifikat (Let's Encrypt) für argo.theuer.me.
+# Zugriff bleibt über die ipAllowList-Middleware aufs LAN begrenzt.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: argocd-theuer-me-tls
+  namespace: argocd
+spec:
+  secretName: argocd-theuer-me-tls
+  issuerRef:
+    name: letsencrypt-http01
+    kind: ClusterIssuer
+  dnsNames:
+    - argo.theuer.me

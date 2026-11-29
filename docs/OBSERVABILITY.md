@@ -20,9 +20,9 @@ Longhorn-PVCs (Prometheus 10 Gi, Grafana 5 Gi, Loki 5 Gi).
 
 ## Zugriff
 
-* **Grafana:** nur intern unter `https://grafana.lab` (Traefik `ipAllowList` 192.168.178.0/24).
-  Der Hostname wird per AdGuard-DNS-Rewrite auf `192.168.178.100` aufgelöst (siehe
-  SECURITY-HARDENING.md, „AdGuard neu aufsetzen").
+* **Grafana:** nur intern unter `https://grafana.theuer.me` (Let's Encrypt, Traefik
+  `ipAllowList` 192.168.178.0/24). Fallback: `https://grafana.lab` (internal-ca, per
+  AdGuard-DNS-Rewrite auf `192.168.178.100`).
 * **Admin-Zugangsdaten:** liegen im SOPS-Secret `platform/observability/grafana/secret-grafana-admin.enc.yaml`.
 
 ```bash

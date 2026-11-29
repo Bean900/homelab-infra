@@ -35,6 +35,16 @@ spec:
               [ -f automations.yaml ] || echo "[]" > automations.yaml
               [ -f scripts.yaml ]     || echo "{}" > scripts.yaml
               [ -f scenes.yaml ]      || echo "[]" > scenes.yaml
+              # Home Assistant 2026 liest die HTTP-Proxy-Einstellungen (use_x_forwarded_for,
+              # trusted_proxies, ip_ban, login_attempts_threshold) NICHT mehr aus der
+              # configuration.yaml, sondern aus .storage/http (einmalige YAML-Migration,
+              # danach wird YAML ignoriert). Damit die Werte beim Ersteinrichten sofort als
+              # "stable" gelten (und nicht als 5-Minuten-Trial zurueckrollen), schreiben wir
+              # die Storage-Datei direkt aus dem ConfigMap.
+              if [ ! -f .storage/http ]; then
+                mkdir -p .storage
+                cp /defaults/ha-http-storage.json .storage/http
+              fi
           volumeMounts:
             - name: config
               mountPath: /config
