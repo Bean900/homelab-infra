@@ -47,6 +47,10 @@ Bewusst **nicht** automatisiert:
 - Einige risikoarme Init-Container (`busybox`, `curl`, `python`, `ksops`) werden
   auch bei Major automatisch gemerged.
 
+> ℹ️ Da dieses Repo **kein CI** (keine GitHub Actions/Tests) hat, ist in der
+> Config `"ignoreTests": true` gesetzt. Ohne diesen Schalter würde Renovate auf
+> bestandene Checks warten, die nie kommen, und die MRs blieben offen.
+
 ### Was ist das „Dependency Dashboard“?
 
 Renovate pflegt unter **Issues** ein automatisch aktualisiertes Issue
