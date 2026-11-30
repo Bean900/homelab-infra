@@ -42,12 +42,14 @@ jobs:
         run: |
           find cluster applications infrastructure platform \
             -name '*.yaml' \
+            ! -path '*/patches/*' \
             ! -name '*.enc.yaml' \
             ! -name 'kustomization.yaml' \
             ! -name 'ksops-generator.yaml' \
             ! -name 'secret-generator.yaml' \
             ! -name 'helm-values.yaml' \
             ! -name 'promtail-values.yaml' \
+            ! -name 'ha-configuration.yaml' \
             -print0 | xargs -0 -r kubeconform -strict -ignore-missing-schemas -summary
 
       # Reine Kustomize-Dirs bauen (ohne Helm-Charts und ohne ksops-Secrets).
