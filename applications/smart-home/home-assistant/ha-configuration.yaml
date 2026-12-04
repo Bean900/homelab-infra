@@ -11,3 +11,19 @@ default_config:
 automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
+
+sensor:
+  - platform: rmvtransport
+    next_departure:
+      - station: "Frankfurt (Main) Kirchplatz"
+        lines:
+          - "U6"
+          - "U7"
+        time_offset: 3
+        max_journeys: 5
+
+template:
+  - sensor:
+      - name: "Abfahrt Kirchplatz"
+        unique_id: rmv_frankfurt_kirchplatz_naechste_abfahrt
+        state: "{{ states('sensor.frankfurt_main_kirchplatz') }}"

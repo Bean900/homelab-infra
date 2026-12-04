@@ -8,3 +8,5 @@ metadata:
         path: ksops
 files:
   - ./secret-longhorn-auth.enc.yaml
+  - ./secret-longhorn-backup.enc.yaml
+  - ./secret-longhorn-wireguard.enc.yaml

@@ -8,6 +8,7 @@ resources:
   - middleware-basic-auth.yaml
   - ingressroute-longhorn.yaml
   - recurring-jobs.yaml
+  - wireguard-daemonset.yaml
 helmCharts:
   - name: longhorn
     repo: https://charts.longhorn.io

@@ -42,6 +42,10 @@ defaultSettings:
   # So koennen Workloads auf nipogi Longhorn-Volumes anhangen.
   taintToleration: "homelab.lab/burst=true:NoSchedule"
 
+  # Backup-Target auf Garage (S3-kompatibel) ueber WireGuard-Tunnel.
+  # Erreichbar ueber 192.168.178.64:3900 (Remote-Netzwerk, nur ueber WireGuard).
+  backup-target: s3://longhorn-backups@http://192.168.178.64:3900/longhorn-backups
+
 persistence:
   defaultClass: true
   defaultClassReplicaCount: 2

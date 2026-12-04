@@ -31,7 +31,7 @@ SOPS_AGE_KEY     ?= $(SOPS_AGE_DIR)/keys.txt
 
 # SOPS / Secrets Configuration
 export SOPS_AGE_KEY_FILE := $(SOPS_AGE_KEY)
-SOPS_MANAGED_FILES ?= talos/controlplane.yaml talos/kubeconfig talos/talosconfig talos/secrets.yaml talos/nipogi/worker.yaml platform/dns/adguard/secret.yaml
+SOPS_MANAGED_FILES ?= talos/controlplane.yaml talos/kubeconfig talos/talosconfig talos/secrets.yaml talos/nipogi/worker.yaml platform/dns/adguard/secret.yaml infrastructure/storage/longhorn/secret-longhorn-wireguard.yaml infrastructure/storage/longhorn/secret-longhorn-backup.yaml
 
 # ==========================================
 # W O R K F L O W   T A R G E T S

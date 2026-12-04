@@ -1,0 +1,84 @@
+# WireGuard DaemonSet für Longhorn Backup-Zugriff auf Garage (remote S3).
+#
+# Dieses DaemonSet baut auf den Longhorn-Nodes einen WireGuard-Tunnel zum
+# Remote-Netzwerk (192.168.178.0/24) auf, sodass die Longhorn-Manager-Pods
+# über das Host-Netzwerk auf das Garage S3-Endpoint (192.168.178.64:3900)
+# zugreifen können.
+#
+# Die WireGuard-Konfiguration (/home/niklas/Documents/vpn/kuenzell.conf) muss
+# als Secret in den Nodes bereitgestellt werden. Longhorn nutzt das
+# Host-Networking bzw. das Host-Routing, um den Tunnel zu verwenden.
+#
+# Hinweis: WireGuard benötigt NET_ADMIN Capability und /dev/net/tun.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: longhorn-wireguard
+  namespace: longhorn-system
+  labels:
+    app: longhorn-wireguard
+spec:
+  selector:
+    matchLabels:
+      app: longhorn-wireguard
+  template:
+    metadata:
+      labels:
+        app: longhorn-wireguard
+    spec:
+      hostNetwork: true
+      hostPID: false
+      # Nur auf Nodes mit Longhorn-Disks (oder allen Nodes, je nach Setup)
+      nodeSelector:
+        node.longhorn.io/create-default-disk: "true"
+      tolerations:
+        - key: homelab.lab/burst
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: wireguard
+          image: lscr.io/linuxserver/wireguard:latest
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            capabilities:
+              add:
+                - NET_ADMIN
+                - SYS_MODULE
+            privileged: true
+          env:
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: TZ
+              value: "Europe/Berlin"
+            - name: WG_CONF_NAME
+              value: "kuenzell"
+          volumeMounts:
+            - name: wireguard-modules
+              mountPath: /lib/modules
+              readOnly: true
+            - name: wireguard-config
+              mountPath: /config/wireguard
+              readOnly: true
+            - name: dev-net-tun
+              mountPath: /dev/net/tun
+          restartPolicy: Always
+      volumes:
+        - name: wireguard-modules
+          hostPath:
+            path: /lib/modules
+        - name: wireguard-config
+          secret:
+            secretName: longhorn-wireguard-config
+            items:
+              - key: kuenzell.conf
+                path: kuenzell.conf
+        - name: dev-net-tun
+          hostPath:
+            path: /dev/net/tun
+
