@@ -72,6 +72,9 @@ charts/
 **/secret.yaml
 secret.yaml
 platform/dns/adguard/AdGuardHome.yaml
+infrastructure/storage/longhorn/secret-longhorn-backup.yaml
+infrastructure/storage/longhorn/secret-longhorn-wireguard.yaml
 # Python
 __pycache__/
 *.pyc
+.continue/agents
