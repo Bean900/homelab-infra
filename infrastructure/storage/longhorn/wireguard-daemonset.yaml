@@ -41,7 +41,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: wireguard
-          image: lscr.io/linuxserver/wireguard:latest
+          image: lscr.io/linuxserver/wireguard:latest@sha256:46c207bbe7dfaec357eba677f9a636df0f0619a692323a88ba077f803328235c
           imagePullPolicy: IfNotPresent
           securityContext:
             capabilities:
