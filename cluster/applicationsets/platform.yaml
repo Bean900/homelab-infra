@@ -51,6 +51,7 @@ spec:
           - CreateNamespace=true
           - ServerSideApply=true
           - RespectIgnoreDifferences=true
+          - ApplyOutOfSyncOnly=true
           # CRDs/Resources aus anderen Apps (z.B. cert-manager, Traefik, Talos-ServiceAccount)
           # existieren beim ersten Sync evtl. noch nicht -> kein Dry-Run-Fehler
           - SkipDryRunOnMissingResource=true
