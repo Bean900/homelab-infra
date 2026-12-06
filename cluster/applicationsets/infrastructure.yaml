@@ -6,8 +6,10 @@ metadata:
 spec:
   description: Infrastructure workloads
   # Kein 'sourceRepos: *' -> nur dieses Repo (verhindert Deployment aus beliebigen Git-Quellen).
+  # Longhorn nutzt zusätzlich https://charts.longhorn.io als Helm Chart Source.
   sourceRepos:
     - 'https://github.com/Bean900/homelab-infra.git'
+    - 'https://charts.longhorn.io'
   # Nur der lokale Cluster. Namespace '*' bleibt, weil infrastructure-Apps in kube-system
   # (kube-vip, metrics-server) und longhorn-system deployen.
   destinations:
