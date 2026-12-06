@@ -40,6 +40,20 @@ spec:
         - key: node-role.kubernetes.io/control-plane
           operator: Exists
           effect: NoSchedule
+      initContainers:
+        - name: copy-wg-config
+          image: lscr.io/linuxserver/wireguard:latest@sha256:46c207bbe7dfaec357eba677f9a636df0f0619a692323a88ba077f803328235c
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - cp /secret/kuenzell.conf /config/wg_confs/kuenzell.conf && chmod 600 /config/wg_confs/kuenzell.conf
+          volumeMounts:
+            - name: wireguard-secret
+              mountPath: /secret
+              readOnly: true
+            - name: wireguard-confs
+              mountPath: /config/wg_confs
       containers:
         - name: wireguard
           image: lscr.io/linuxserver/wireguard:latest@sha256:46c207bbe7dfaec357eba677f9a636df0f0619a692323a88ba077f803328235c
@@ -48,7 +62,6 @@ spec:
             capabilities:
               add:
                 - NET_ADMIN
-                - SYS_MODULE
             privileged: true
           env:
             - name: PUID
@@ -57,28 +70,21 @@ spec:
               value: "1000"
             - name: TZ
               value: "Europe/Berlin"
-            - name: WG_CONF_NAME
-              value: "kuenzell"
           volumeMounts:
-            - name: wireguard-modules
-              mountPath: /lib/modules
-              readOnly: true
-            - name: wireguard-config
-              mountPath: /config/wireguard
-              readOnly: true
+            - name: wireguard-confs
+              mountPath: /config/wg_confs
             - name: dev-net-tun
               mountPath: /dev/net/tun
-          restartPolicy: Always
+      restartPolicy: Always
       volumes:
-        - name: wireguard-modules
-          hostPath:
-            path: /lib/modules
-        - name: wireguard-config
+        - name: wireguard-secret
           secret:
             secretName: longhorn-wireguard-config
             items:
               - key: kuenzell.conf
                 path: kuenzell.conf
+        - name: wireguard-confs
+          emptyDir: {}
         - name: dev-net-tun
           hostPath:
             path: /dev/net/tun
