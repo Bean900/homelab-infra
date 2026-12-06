@@ -66,6 +66,7 @@ spec:
       - ServerSideApply=true
       - SkipDryRunOnMissingResource=true
       - Replace=true
+      - SkipHooks=true
   ignoreDifferences:
     # Longhorn erstellt einige Ressourcen dynamisch (z.B. Engine Images, Instance Manager)
     - group: longhorn.io
