@@ -42,7 +42,11 @@ spec:
           - name: defaultSettings.taintToleration
             value: "homelab.lab/burst=true:NoSchedule"
           - name: defaultSettings.backup-target
-            value: s3://longhorn-backups@http://192.168.178.64:3900/longhorn-backups
+            value: s3://longhorn-backups@garage/
+          - name: defaultSettings.backup-target-credential-secret
+            value: longhorn-backup
+          - name: preUpgradeChecker.jobEnabled
+            value: "false"
       releaseName: longhorn
     - repoURL: https://github.com/Bean900/homelab-infra.git
       targetRevision: HEAD
@@ -66,7 +70,6 @@ spec:
       - ServerSideApply=true
       - SkipDryRunOnMissingResource=true
       - Replace=true
-      - SkipHooks=true
   ignoreDifferences:
     # Longhorn erstellt einige Ressourcen dynamisch (z.B. Engine Images, Instance Manager)
     - group: longhorn.io

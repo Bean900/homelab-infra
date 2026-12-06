@@ -28,9 +28,10 @@ spec:
     spec:
       hostNetwork: true
       hostPID: false
-      # Nur auf Nodes mit Longhorn-Disks (oder allen Nodes, je nach Setup)
+      # Auf Node 1 (always-on) ausführen, auf dem Longhorn-Disks liegen.
+      # Hinweis: hp260g4 hat node.longhorn.io/create-default-disk=config (nicht true).
       nodeSelector:
-        node.longhorn.io/create-default-disk: "true"
+        homelab.lab/role: always-on
       tolerations:
         - key: homelab.lab/burst
           operator: Equal
