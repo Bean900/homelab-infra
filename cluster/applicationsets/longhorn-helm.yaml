@@ -90,3 +90,8 @@ spec:
       kind: Issuer
     - group: cert-manager.io
       kind: ClusterIssuer
+    # pre-upgrade Hook-Job blockiert initial install (wartet auf SA, der erst durch Sync erstellt wird)
+    # wird nur bei Upgrades benötigt, nicht bei fresh install
+    - group: batch
+      kind: Job
+      name: longhorn-pre-upgrade
