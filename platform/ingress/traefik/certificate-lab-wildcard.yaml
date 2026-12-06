@@ -22,7 +22,7 @@ metadata:
 spec:
   secretName: traefik-theuer-me-tls
   issuerRef:
-    name: letsencrypt-http01
+    name: internal-ca
     kind: ClusterIssuer
   dnsNames:
     - traefik.theuer.me

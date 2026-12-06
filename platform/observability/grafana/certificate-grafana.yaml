@@ -19,7 +19,7 @@ metadata:
 spec:
   secretName: grafana-theuer-me-tls
   issuerRef:
-    name: letsencrypt-http01
+    name: internal-ca
     kind: ClusterIssuer
   dnsNames:
     - grafana.theuer.me

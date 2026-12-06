@@ -11,8 +11,8 @@ spec:
     name: internal-ca
     kind: ClusterIssuer
 ---
-# Öffentliches Zertifikat (Let's Encrypt) für argo.theuer.me.
-# Zugriff bleibt über die ipAllowList-Middleware aufs LAN begrenzt.
+# Internes CA-Zertifikat für argo.theuer.me (löst auf private LAN-VIP 192.168.178.100 auf).
+# Let's Encrypt HTTP-01 funktioniert nicht mit RFC1918-IPs im öffentlichen DNS.
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
@@ -21,7 +21,7 @@ metadata:
 spec:
   secretName: argocd-theuer-me-tls
   issuerRef:
-    name: letsencrypt-http01
+    name: internal-ca
     kind: ClusterIssuer
   dnsNames:
     - argo.theuer.me

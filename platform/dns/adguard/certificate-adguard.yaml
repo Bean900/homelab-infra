@@ -19,7 +19,7 @@ metadata:
 spec:
   secretName: adguard-theuer-me-tls
   issuerRef:
-    name: letsencrypt-http01
+    name: internal-ca
     kind: ClusterIssuer
   dnsNames:
     - adguard.theuer.me
