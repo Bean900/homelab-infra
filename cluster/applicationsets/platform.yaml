@@ -50,9 +50,16 @@ spec:
         syncOptions:
           - CreateNamespace=true
           - ServerSideApply=true
+          - RespectIgnoreDifferences=true
           # CRDs/Resources aus anderen Apps (z.B. cert-manager, Traefik, Talos-ServiceAccount)
           # existieren beim ersten Sync evtl. noch nicht -> kein Dry-Run-Fehler
           - SkipDryRunOnMissingResource=true
+      ignoreDifferences:
+        # Gebundene PVCs bekommen vom Controller spec.volumeName gesetzt
+        - group: ""
+          kind: PersistentVolumeClaim
+          jsonPointers:
+            - /spec/volumeName
         # Ohne retry versucht ArgoCD einen fehlgeschlagenen Auto-Sync fuer denselben Commit
         # NICHT erneut. Beim Neu-Deploy (Reihenfolge der Apps ist zufaellig) ist das fatal.
         retry:
