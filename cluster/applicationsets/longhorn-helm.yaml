@@ -1,0 +1,91 @@
+# Explizite Longhorn Application mit nativem ArgoCD Helm-Support (Multi-Source)
+# Dies umgeht den kustomize Helm-Plugin-Bug mit Helm v4 (unknown shorthand flag 'c')
+# Source 0: Longhorn Helm Chart von charts.longhorn.io
+# Source 1: Zusätzliche kustomize-Ressourcen (Certificate, Middlewares, IngressRoute, RecurringJobs, WireGuard) aus Git
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: longhorn
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: infrastructure
+  sources:
+    - repoURL: https://charts.longhorn.io
+      chart: longhorn
+      targetRevision: 1.13.0
+      helm:
+        valueFiles:
+          - $values/infrastructure/storage/longhorn/helm-values.yaml
+        parameters:
+          - name: persistence.defaultClass
+            value: "true"
+          - name: persistence.defaultClassReplicaCount
+            value: "2"
+          - name: defaultSettings.defaultReplicaCount
+            value: "2"
+          - name: defaultSettings.createDefaultDiskLabeledNodes
+            value: "true"
+          - name: defaultSettings.defaultDataLocality
+            value: "disabled"
+          - name: defaultSettings.replicaSoftAntiAffinity
+            value: "true"
+          - name: defaultSettings.replicaDiskSoftAntiAffinity
+            value: "false"
+          - name: defaultSettings.replicaZoneSoftAntiAffinity
+            value: "true"
+          - name: defaultSettings.storageMinimalAvailablePercentage
+            value: "10"
+          - name: defaultSettings.nodeDownPodDeletionPolicy
+            value: delete-both-statefulset-and-deployment-pod
+          - name: defaultSettings.taintToleration
+            value: "homelab.lab/burst=true:NoSchedule"
+          - name: defaultSettings.backup-target
+            value: s3://longhorn-backups@http://192.168.178.64:3900/longhorn-backups
+      releaseName: longhorn
+    - repoURL: https://github.com/Bean900/homelab-infra.git
+      targetRevision: HEAD
+      path: infrastructure/storage/longhorn
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: longhorn-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    retry:
+      backoff:
+        duration: 30s
+        factor: 2
+        maxDuration: 10m
+      limit: 10
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+      - SkipDryRunOnMissingResource=true
+      - Replace=true
+  ignoreDifferences:
+    # Longhorn erstellt einige Ressourcen dynamisch (z.B. Engine Images, Instance Manager)
+    - group: longhorn.io
+      kind: EngineImage
+    - group: longhorn.io
+      kind: InstanceManager
+    - group: longhorn.io
+      kind: Node
+    - group: longhorn.io
+      kind: Volume
+    - group: longhorn.io
+      kind: Backup
+    - group: longhorn.io
+      kind: RecurringJob
+    # Zertifikate werden von cert-manager verwaltet
+    - group: cert-manager.io
+      kind: Certificate
+    - group: cert-manager.io
+      kind: CertificateRequest
+    - group: cert-manager.io
+      kind: Issuer
+    - group: cert-manager.io
+      kind: ClusterIssuer

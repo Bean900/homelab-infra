@@ -30,6 +30,8 @@ spec:
         revision: HEAD
         directories:
           - path: infrastructure/*/*
+            exclude: true
+            excludePath: infrastructure/storage/longhorn
   template:
     metadata:
       name: '{{path.basename}}'
