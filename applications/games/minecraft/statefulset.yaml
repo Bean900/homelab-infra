@@ -110,7 +110,7 @@ spec:
             periodSeconds: 30
             failureThreshold: 3
           volumeMounts:
-            - name: minecraft-data
+            - name:  minecraft-data-restore
               mountPath: /data
             - name: server-icon-mount
               mountPath: /data/server-icon.png
@@ -118,9 +118,9 @@ spec:
             - name: tmp
               mountPath: /tmp
       volumes:
-        - name: minecraft-data
+        - name: minecraft-data-restore
           persistentVolumeClaim:
-            claimName: minecraft-data
+            claimName: minecraft-data-restore
         - name: server-icon-mount
           configMap:
             name: minecraft-server-icon
