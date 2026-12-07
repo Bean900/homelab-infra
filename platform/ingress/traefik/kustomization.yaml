@@ -26,7 +26,7 @@ generators:
 helmCharts:
   - name: traefik
     repo: https://traefik.github.io/charts
-    version: "41.2.0" # Version fixieren! Prüfen: helm search repo traefik/traefik --versions
+    version: "41.7.1" # Version fixieren! Prüfen: helm search repo traefik/traefik --versions
     releaseName: traefik
     namespace: traefik
     valuesFile: helm-values.yaml
