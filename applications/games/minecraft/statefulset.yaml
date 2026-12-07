@@ -6,7 +6,7 @@ metadata:
     app.kubernetes.io/name: minecraft
 spec:
   serviceName: minecraft-headless
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: minecraft
