@@ -16,7 +16,7 @@ generators:
 helmCharts:
   - name: grafana
     repo: https://grafana.github.io/helm-charts
-    version: "8.15.0"
+    version: "10.5.15"
     releaseName: grafana
     namespace: grafana
     valuesFile: helm-values.yaml
