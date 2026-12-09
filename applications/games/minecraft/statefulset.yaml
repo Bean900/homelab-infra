@@ -64,7 +64,7 @@ spec:
             - name: TYPE
               value: "VANILLA"
             - name: VERSION
-              value: "26.3"
+              value: "26.4"
             - name: MEMORY
               value: "8G"
             - name: MAX_PLAYERS
