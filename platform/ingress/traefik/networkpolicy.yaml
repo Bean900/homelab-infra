@@ -39,12 +39,11 @@ spec:
           port: 443
         - protocol: TCP
           port: 6443
+    # Home Assistant (hostNetwork-Traffic wird zusaetzlich ueber ciliumnetworkpolicy-homeassistant.yaml erlaubt)
     - to:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: home-assistant
-        - ipBlock:
-            cidr: 192.168.178.101/32
       ports:
         - protocol: TCP
           port: 8123

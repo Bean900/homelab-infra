@@ -1,0 +1,20 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: traefik-home-assistant
+  namespace: traefik
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: traefik
+  egress:
+    # Home Assistant laeuft mit hostNetwork: true auf hp260g4 (192.168.178.101).
+    # Cilium weist Node-IPs die reservierte Identity "host" bzw. "remote-node" zu,
+    # weshalb Standard-K8s-NetworkPolicy ipBlock-Regeln hierauf nicht matchen.
+    - toEntities:
+        - host
+        - remote-node
+      toPorts:
+        - ports:
+            - port: "8123"
+              protocol: TCP

@@ -74,6 +74,7 @@ secret.yaml
 platform/dns/adguard/AdGuardHome.yaml
 infrastructure/storage/longhorn/secret-longhorn-backup.yaml
 infrastructure/storage/longhorn/secret-longhorn-wireguard.yaml
+platform/observability/grafana/secret-grafana-admin.yaml
 # Python
 __pycache__/
 *.pyc
