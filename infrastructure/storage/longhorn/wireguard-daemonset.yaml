@@ -75,6 +75,22 @@ spec:
               mountPath: /config/wg_confs
             - name: dev-net-tun
               mountPath: /dev/net/tun
+        - name: s3-proxy
+          image: alpine/socat:1.8.0.3
+          imagePullPolicy: IfNotPresent
+          args:
+            - TCP-LISTEN:3900,fork,reuseaddr
+            - TCP:192.168.178.64:3900
+          ports:
+            - name: s3
+              containerPort: 3900
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
       restartPolicy: Always
       volumes:
         - name: wireguard-secret
@@ -88,4 +104,21 @@ spec:
         - name: dev-net-tun
           hostPath:
             path: /dev/net/tun
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: longhorn-s3-proxy
+  namespace: longhorn-system
+  labels:
+    app: longhorn-wireguard
+spec:
+  type: ClusterIP
+  selector:
+    app: longhorn-wireguard
+  ports:
+    - name: s3
+      port: 3900
+      targetPort: s3
+      protocol: TCP
 
