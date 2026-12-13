@@ -1,0 +1,52 @@
+# Cilium CNI fuer Talos Linux (ersetzt Flannel, setzt NetworkPolicies durch).
+# kube-proxy bleibt aktiv (kubeProxyReplacement: false), damit kube-vip und
+# externalTrafficPolicy: Local unveraendert funktionieren.
+
+ipam:
+  mode: kubernetes
+
+kubeProxyReplacement: false
+
+# Talos Linux Cgroup2 & Capabilities
+cgroup:
+  autoMount:
+    enabled: false
+  hostRoot: /sys/fs/cgroup
+
+securityContext:
+  capabilities:
+    ciliumAgent:
+      - CHOWN
+      - KILL
+      - NET_ADMIN
+      - NET_RAW
+      - IPC_LOCK
+      - SYS_ADMIN
+      - SYS_RESOURCE
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    cleanCiliumState:
+      - NET_ADMIN
+      - SYS_ADMIN
+      - SYS_RESOURCE
+
+# Single-Control-Plane / kleiner Cluster: 1 Operator-Replica reicht
+operator:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 768Mi

@@ -1,0 +1,335 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-security
+  namespace: grafana
+  labels:
+    grafana_dashboard: "1"
+data:
+  homelab-security.json: |-
+    {
+      "annotations": {
+        "list": [
+          {
+            "builtIn": 1,
+            "datasource": {
+              "type": "grafana",
+              "uid": "-- Grafana --"
+            },
+            "enable": true,
+            "hide": true,
+            "iconColor": "rgba(0, 211, 255, 1)",
+            "name": "Annotations & Alerts",
+            "type": "dashboard"
+          }
+        ]
+      },
+      "editable": true,
+      "fiscalYearStartMonth": 0,
+      "graphTooltip": 1,
+      "id": null,
+      "links": [],
+      "panels": [
+        {
+          "collapsed": false,
+          "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+          "id": 100,
+          "title": "Threat Overview (Traefik & Network)",
+          "type": "row"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "color": { "mode": "thresholds" },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  { "color": "green", "value": null },
+                  { "color": "yellow", "value": 5 },
+                  { "color": "red", "value": 20 }
+                ]
+              },
+              "unit": "reqps"
+            }
+          },
+          "gridPos": { "h": 4, "w": 6, "x": 0, "y": 1 },
+          "id": 1,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "area",
+            "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+          },
+          "targets": [
+            {
+              "expr": "sum(rate(traefik_router_requests_total{code=~\"401|403|404|429\"}[5m])) or vector(0)",
+              "legendFormat": "Blocked/4xx req/s"
+            }
+          ],
+          "title": "Verdaechtige Requests (401/403/404/429)",
+          "type": "stat"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "color": { "mode": "thresholds" },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  { "color": "green", "value": null },
+                  { "color": "orange", "value": 1 },
+                  { "color": "red", "value": 10 }
+                ]
+              }
+            }
+          },
+          "gridPos": { "h": 4, "w": 6, "x": 6, "y": 1 },
+          "id": 2,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "area",
+            "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+          },
+          "targets": [
+            {
+              "expr": "round(sum(increase(traefik_router_requests_total{code=\"429\"}[1h]))) or vector(0)",
+              "legendFormat": "Rate-Limit Hits (1h)"
+            }
+          ],
+          "title": "Rate-Limit Treffer (429 / 1h)",
+          "type": "stat"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "color": { "mode": "thresholds" },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  { "color": "green", "value": null },
+                  { "color": "orange", "value": 1 },
+                  { "color": "red", "value": 10 }
+                ]
+              }
+            }
+          },
+          "gridPos": { "h": 4, "w": 6, "x": 12, "y": 1 },
+          "id": 3,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "area",
+            "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+          },
+          "targets": [
+            {
+              "expr": "round(sum(increase(traefik_router_requests_total{code=\"403\"}[1h]))) or vector(0)",
+              "legendFormat": "403 Forbidden (1h)"
+            }
+          ],
+          "title": "Abgewehrte Admin-UI Zugriffe (403 / 1h)",
+          "type": "stat"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "color": { "mode": "thresholds" },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  { "color": "green", "value": null },
+                  { "color": "yellow", "value": 50 },
+                  { "color": "red", "value": 200 }
+                ]
+              }
+            }
+          },
+          "gridPos": { "h": 4, "w": 6, "x": 18, "y": 1 },
+          "id": 4,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "area",
+            "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+          },
+          "targets": [
+            {
+              "expr": "sum(traefik_open_connections) or vector(0)",
+              "legendFormat": "Open Connections"
+            }
+          ],
+          "title": "Offene Traefik-Verbindungen",
+          "type": "stat"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "custom": { "drawStyle": "line", "fillOpacity": 15, "lineWidth": 2 },
+              "unit": "reqps"
+            }
+          },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+          "id": 5,
+          "targets": [
+            {
+              "expr": "sum by (code) (rate(traefik_router_requests_total[2m]))",
+              "legendFormat": "HTTP {{code}}"
+            }
+          ],
+          "title": "Traefik Requests nach HTTP Status-Code",
+          "type": "timeseries"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "custom": { "drawStyle": "line", "fillOpacity": 15, "lineWidth": 2 },
+              "unit": "reqps"
+            }
+          },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+          "id": 6,
+          "targets": [
+            {
+              "expr": "sum by (router, code) (rate(traefik_router_requests_total{code=~\"401|403|404|429|5..\"}[2m])) > 0",
+              "legendFormat": "{{router}} ({{code}})"
+            }
+          ],
+          "title": "Verdaechtige / Fehlerhafte Requests nach Router",
+          "type": "timeseries"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "custom": { "drawStyle": "line", "fillOpacity": 15, "lineWidth": 2 },
+              "unit": "Bps"
+            }
+          },
+          "gridPos": { "h": 7, "w": 12, "x": 0, "y": 13 },
+          "id": 7,
+          "targets": [
+            {
+              "expr": "sum by (instance) (rate(node_network_receive_bytes_total{device!~\"lo|veth.*|flannel.*|cni.*|wg.*\"}[2m]))",
+              "legendFormat": "RX {{instance}}"
+            },
+            {
+              "expr": "-sum by (instance) (rate(node_network_transmit_bytes_total{device!~\"lo|veth.*|flannel.*|cni.*|wg.*\"}[2m]))",
+              "legendFormat": "TX {{instance}}"
+            }
+          ],
+          "title": "Node Netzwerk-Traffic (DDoS / Traffic-Spikes)",
+          "type": "timeseries"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "custom": { "drawStyle": "line", "fillOpacity": 15, "lineWidth": 2 },
+              "unit": "short"
+            }
+          },
+          "gridPos": { "h": 7, "w": 12, "x": 12, "y": 13 },
+          "id": 8,
+          "targets": [
+            {
+              "expr": "sum by (namespace, pod) (increase(kube_pod_container_status_restarts_total[15m])) > 0",
+              "legendFormat": "{{namespace}}/{{pod}}"
+            }
+          ],
+          "title": "Container Restarts (letzte 15m)",
+          "type": "timeseries"
+        },
+        {
+          "collapsed": false,
+          "gridPos": { "h": 1, "w": 24, "x": 0, "y": 20 },
+          "id": 101,
+          "title": "Angreifer-IPs & Log-Analyse (Loki)",
+          "type": "row"
+        },
+        {
+          "datasource": { "type": "loki", "uid": "loki" },
+          "fieldConfig": {
+            "defaults": {
+              "custom": { "align": "auto" }
+            }
+          },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 21 },
+          "id": 9,
+          "options": { "showHeader": true, "sortBy": [{ "desc": true, "displayName": "Value" }] },
+          "targets": [
+            {
+              "expr": "topk(15, sum by (ClientHost) (count_over_time({namespace=\"traefik\"} | json | DownstreamStatus=~\"401|403|404|429\" [$__range])))",
+              "queryType": "instant"
+            }
+          ],
+          "title": "Top Angreifer-IPs (401/403/404/429)",
+          "type": "table"
+        },
+        {
+          "datasource": { "type": "loki", "uid": "loki" },
+          "fieldConfig": {
+            "defaults": {
+              "custom": { "align": "auto" }
+            }
+          },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 21 },
+          "id": 10,
+          "options": { "showHeader": true, "sortBy": [{ "desc": true, "displayName": "Value" }] },
+          "targets": [
+            {
+              "expr": "topk(15, sum by (RequestPath, DownstreamStatus) (count_over_time({namespace=\"traefik\"} | json | DownstreamStatus=~\"401|403|404|429\" [$__range])))",
+              "queryType": "instant"
+            }
+          ],
+          "title": "Top gescannte Pfade (401/403/404/429)",
+          "type": "table"
+        },
+        {
+          "datasource": { "type": "loki", "uid": "loki" },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 29 },
+          "id": 11,
+          "options": {
+            "dedupStrategy": "none",
+            "enableLogDetails": true,
+            "prettifyLogMessage": false,
+            "showTime": true,
+            "sortOrder": "Descending"
+          },
+          "targets": [
+            {
+              "expr": "{namespace=\"home-assistant\"} |~ \"(?i)(invalid authentication|login attempt|banning ip|untrusted)\""
+            }
+          ],
+          "title": "Home Assistant: Fehlgeschlagene Logins & IP-Bans",
+          "type": "logs"
+        },
+        {
+          "datasource": { "type": "loki", "uid": "loki" },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 29 },
+          "id": 12,
+          "options": {
+            "dedupStrategy": "none",
+            "enableLogDetails": true,
+            "prettifyLogMessage": false,
+            "showTime": true,
+            "sortOrder": "Descending"
+          },
+          "targets": [
+            {
+              "expr": "{namespace=\"traefik\"} | json | DownstreamStatus=~\"401|403|429\" | line_format \"{{.ClientHost}} -> {{.RequestHost}}{{.RequestPath}} [{{.DownstreamStatus}}] ({{.RouterName}})\""
+            }
+          ],
+          "title": "Traefik: Geblockte Requests (401 / 403 / 429)",
+          "type": "logs"
+        }
+      ],
+      "refresh": "30s",
+      "schemaVersion": 39,
+      "tags": ["security", "traefik", "homelab"],
+      "time": { "from": "now-6h", "to": "now" },
+      "title": "Homelab Security & Attack Detection",
+      "uid": "homelab-security-attacks"
+    }

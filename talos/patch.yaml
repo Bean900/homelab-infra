@@ -83,6 +83,11 @@ taints:
   node-role.kubernetes.io/control-plane:
     $patch: delete
 ---
+# Flannel deaktivieren -> Cilium uebernimmt als CNI (erzwingt NetworkPolicies).
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
 # Erlaubt dem Power-Manager (Namespace power-manager), den Burst-Node ueber die
 # Talos-API herunterzufahren. os:operator darf rebooten/herunterfahren, aber die
 # Machine-Config NICHT aendern (least privilege, os:admin ist nicht noetig).

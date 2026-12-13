@@ -1,0 +1,35 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: homelab-security-alerts
+  namespace: prometheus
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: homelab.security
+      rules:
+        - alert: TraefikHigh4xxRate
+          expr: sum(rate(traefik_router_requests_total{code=~"401|403|404"}[2m])) > 2
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Erhoehte 4xx-Fehlerrate auf Traefik (moeglicher Scan / Brute-Force)"
+            description: "Traefik meldet {{ $value | printf \"%.2f\" }} 401/403/404-Requests pro Sekunde."
+        - alert: TraefikRateLimitTriggered
+          expr: sum(rate(traefik_router_requests_total{code="429"}[1m])) > 0.5
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Traefik Rate-Limit ausgeloest (429 Too Many Requests)"
+            description: "Rate-Limit greift aktiv ({{ $value | printf \"%.2f\" }} req/s)."
+        - alert: TraefikAdminUIForbiddenAccess
+          expr: sum by (router) (rate(traefik_router_requests_total{code="403",router=~".*theuer-me.*"}[2m])) > 0.1
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Externe Zugriffsversuche auf LAN-only Admin-UI ({{ $labels.router }})"
+            description: "Traefik ipAllowList blockiert Anfragen auf {{ $labels.router }}."

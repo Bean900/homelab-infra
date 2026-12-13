@@ -8,6 +8,7 @@ resources:
   - certificate-grafana.yaml
   - middlewares.yaml
   - ingressroute-grafana.yaml
+  - dashboard-security.yaml
 
 # ksops entschluesselt secret-grafana-admin.enc.yaml (admin-user/admin-password)
 generators:

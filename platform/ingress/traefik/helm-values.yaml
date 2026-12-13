@@ -74,6 +74,7 @@ log:
 
 accessLog:
   enabled: true
+  format: json
 
 metrics:
   prometheus:

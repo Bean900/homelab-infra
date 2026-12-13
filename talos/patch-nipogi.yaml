@@ -35,6 +35,11 @@ machine:
           - rshared
           - rw
 ---
+# Flannel deaktivieren -> Cilium uebernimmt als CNI (erzwingt NetworkPolicies).
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
 apiVersion: v1alpha1
 kind: KubeNodeConfig
 labels:

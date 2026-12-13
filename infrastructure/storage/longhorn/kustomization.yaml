@@ -9,6 +9,7 @@ resources:
   - ingressroute-longhorn.yaml
   - recurring-jobs.yaml
   - wireguard-daemonset.yaml
+  - networkpolicy.yaml
 patches:
   - target:
       kind: Job

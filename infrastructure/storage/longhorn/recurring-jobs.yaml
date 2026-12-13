@@ -44,3 +44,40 @@ spec:
   groups: ["minecraft"]
   retain: 4
   concurrency: 1
+---
+# Taegliche Offsite-Backups auf Garage S3 (ueber WireGuard-Tunnel).
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: adguard-backup
+  namespace: longhorn-system
+spec:
+  cron: "0 3 * * *"
+  task: "backup"
+  groups: ["adguard"]
+  retain: 7
+  concurrency: 1
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: home-assistant-backup
+  namespace: longhorn-system
+spec:
+  cron: "15 3 * * *"
+  task: "backup"
+  groups: ["home-assistant"]
+  retain: 7
+  concurrency: 1
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: minecraft-backup
+  namespace: longhorn-system
+spec:
+  cron: "30 3 * * *"
+  task: "backup"
+  groups: ["minecraft"]
+  retain: 7
+  concurrency: 1

@@ -5,6 +5,7 @@ namespace: prometheus
 
 resources:
   - namespace.yaml
+  - prometheusrule-security.yaml
 
 # Prometheus + Alertmanager + Prometheus-Operator + Node-Exporter + kube-state-metrics
 # + Standard-Alert-Regeln. Grafana wird hier deaktiviert und separat in
