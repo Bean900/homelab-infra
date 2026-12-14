@@ -76,7 +76,7 @@ spec:
             - name: dev-net-tun
               mountPath: /dev/net/tun
         - name: s3-proxy
-          image: alpine/socat:1.8.0.3
+          image: alpine/socat:1.8.0.3@sha256:beb4a68d9e4fe6b0f21ea774a0fde6c31f580dde6368939ed70100c5385b015e
           imagePullPolicy: IfNotPresent
           args:
             - TCP-LISTEN:3900,fork,reuseaddr
