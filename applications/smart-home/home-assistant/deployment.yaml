@@ -52,7 +52,7 @@ spec:
               mountPath: /defaults
       containers:
         - name: home-assistant
-          image: ghcr.io/home-assistant/home-assistant:2026.10.0@sha256:1b64d38f38d922bf9d59336451fd6453e1d614f934456af4ee3d2a51061be3a4
+          image: ghcr.io/home-assistant/home-assistant:2026.12.2@sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d
           imagePullPolicy: IfNotPresent
           env:
             - name: TZ

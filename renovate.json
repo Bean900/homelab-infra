@@ -72,9 +72,11 @@
       "labels": ["manual-review"]
     },
     {
-      "description": "Home Assistant uses CalVer (YYYY.M.PATCH): monthly minor drops require manual review, patches auto-merge",
+      "description": "Home Assistant uses CalVer (YYYY.M.PATCH): GHCR does not provide a release timestamp, monthly minor drops require manual review, patches auto-merge",
       "matchPackageNames": ["ghcr.io/home-assistant/home-assistant"],
       "matchUpdateTypes": ["minor"],
+      "minimumReleaseAge": null,
+      "internalChecksFilter": "none",
       "automerge": false,
       "labels": ["manual-review"]
     },
