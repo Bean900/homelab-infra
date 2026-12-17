@@ -4,11 +4,11 @@ persist: true
 # Provides machine specific configuration options.
 machine:
     type: controlplane # Defines the role of the machine within the cluster.
-    token: ENC[AES256_GCM,data:p3Fa+noxzxMCFVnoQHBZoI2gJsg3VxQ=,iv:H8O1XK2zszV6oYew0G/ghygEnMLRbGu/2IZItAF0KZ4=,tag:NU8+6GjmNpu73EePYiLerA==,type:str] # The `token` is used by a machine to join the PKI of the cluster.
+    token: ENC[AES256_GCM,data:oStFop7yy//zCSaYNBQa2uQtzA5jeW4=,iv:+VK+zwZcf/1pwxJFqgxOjVtBnXgrZGvo9GmarS3dtAM=,tag:xi0it4xjb81RMhDCW9aIYA==,type:str] # The `token` is used by a machine to join the PKI of the cluster.
     # The root certificate authority of the PKI.
     ca:
-        crt: ENC[AES256_GCM,data:bQvqclD/jtu66rNrz495sPGmdHbZV0Kq4SgGeuSFDxOY4viNq8lgT4loPp3J0jX1a66BMqbJycyehRXFJsjpyzBbKxOroiaNm3CUF6XrAje/Io1Rga4DTonfOmCKcK4PSUAe++LLwWkcKnmxYDVEh7yOJhLtU1cMZy7v9Kl7NLn1DL8ZF08e/hvT4iJqKHtTVsv/uc2njMxJ72XEe+kE9TVUzz9b8cuWPKiqkHgtnPh6czfecLlzMlnDNeobRKQ7OcLWUdFgwxgSzRYCigfQmVKsGVbb+UAUcpLI9ivwng3muEPiWspyzpYECL4i3OgRB3bsaZ8Sy54fvNHDLZHoGXXVuCLHz8zVMsevZKvqEN8afMD07IRrRP6Tf5kcpbRh7YwFCTqvgZ9oDYOGeo+7LD8O4nYQjit6gUDUnW1u8h2jddhgVLcUe3AUAhvleX4LMT8g5Cl4qeM2ic8Cfvs0w+xPijJJLylzVza7cJ7b+N6ZhAKdGUVGuPSTiwqvt1I0AXV1eWweZIl7QQ8XOMvLw9i5bvD5Ijp1JXeaQna1VT90Irs1RjLH+kMKh4DYWBdEzWWJzEFRSQsH/MV9rM4RtkyT17618noz2KodAiD2PA8wLJnJp75nVurPdXMeIa4LEK3bdllxMAxPJWrBnLrjMlbrSAUQ+QSIwDP9JCrQjAPxf2zfsTiDM188MolGSWCyMSE61WZFYeSGgqyrPwfzGv8sFvfChAEA+pLOrEDEHSA7O4fdMch6idjNHYI62Xt9/BGKlYWxFYsNad7p1TruoJaCUDDCYRX4rXal9sIn7N4JdnJhdVSpoa2cANMzOSJJMxvYEFb5cElNXKa0THPXJQ9mPmFT5OwtzwFCR6RCLTQuwtt0,iv:Y+WGenEmkhatzj46CYr7kK2A3D1lSo2bQaaK8gTMJqY=,tag:XZcSuPXCWXO/XraosvuBwQ==,type:str]
-        key: ENC[AES256_GCM,data:sYCV6Q5domyofmJjKdi6ygEDRtbQUmFFtcr5jSm6kP9Sa3LN0l/LIuCWO8QDIu9pESgJC1NAWC4cyOmEwCQxYEycu5nOebRS/1EIDr0lif6Yh/sywG5kzkvvXQyBQi7MBicdKN5Ptq8TGzbNna2oDug0LD2TeFRthmWjagxGTVYd0KNbS2skaT7hd1sUIGyUsOvJv0oEpR9nq6GKHxEKNkwebb8WhfCnEJ8qFs5/FJ88P6ms,iv:N5h2F1b3E5tflRXXvVfTSZJ8NxwAcebuY9ttnRIr7HU=,tag:6M5C6M9DEMSfywgwDE/aqA==,type:str]
+        crt: ENC[AES256_GCM,data:j5wE6EU4WXSnoG2Lso3GANeX+E15PhQhl/heVfkLnJc0pzx8mAt6Df3Bs0zn/HE1sJRAAULdT9EvXTgb2nKqVmZ2nIynT2CmWTwZ9gzSlBWNB49JXXi/w4+BIh3b+J5nAqdqW73jP0j4g/4qYLm1EFLWKelJsVG5W7Ymr3f2XnuNE1ZvX0fOKK10w+bGoQiHf7ib72+SvEBnn1uaj3aeceX+acNIb2TV00Mw4PJPBJi77eadWdYliVioUiMwR6IkTenERuhnHIhcx3qtztmFBs6wufaW6dSpBwF8oVquWkXIeBT4pfsH4oqhkDedNN98BAihpDmZ+v6F+sqHg2fWSbUhDW3lN849Zw0CANOqPfccJ//LWIJ7GNmwZg97NAZjdkJy5KgXJKiPDKaC5Nu9xMTXNLXQXWGMlrdjltX2ppvOPQxtlhy9+AebNdRxtEoK8zD8E6VnRvfsFO41g8gcg0+wiqIyM8xlOWwAe40z50F6PzsxHl2za4tftYpQQLeLlf/LwLm5ayKIdLY8uMKBkQ4/ar2x7tyLURtB0hBySNsOWNXeW02gIp3iYMpxhftIDR+ZPCEKTHVv5pLo93GZfrOIQhCd+A7eLf/1+E4pLsC6NNdtJLZIjipmCh8B51yVa8dC6E3+GFxd0c9Mb40BFwjPPH+LbnVut/YeiGQyJmrbmb79kgAvwmM8SVtwSNEz6nE0ZCrlc08IFFSq0My3mP2FlmexoC+VxEBJSUzvy/XFTfbQ4Xgnj32bcylHrmkaH6hM1JvyRy3Awm22A2n4LsnYzSC6XCNdwFstFovWo7bwsKhkThvtsIj5J07cQC/uIXMzDOTZH6rM22Gn+xBGa+ffWyReCY4ZKm4pj031YHWDVP5c,iv:Ref9YWwLXAUdE8fUyu5QQzc01UmisvQvCBJ76Zdbh7g=,tag:7e82QxXPF5fzroW6Clzi2A==,type:str]
+        key: ENC[AES256_GCM,data:ffRHSqDDcfNmMbRIX9pUKM4hKIumg/cbHI6W1P3jz7DZzo0V0ine7FajkYHIwG/O1qrtxefpubGoSsanEZ+dwhz/nJDhW1od6T29X8KTXVGSGjZhy7EwjAzu15lgZf5OdT+f6y7tYt/Zv3vJWaR2x2IwkU4evmYlAZFc2X2N5gpiFmusIyOUFfei1RwyL+D0hITvQy6gVDS+BG7n+x8QGqtaGHMiu7Y5T2i1+JDYHoxmGaRE,iv:qIW5qxUfW+uyld7fAxotxX0c70G2Ds+cbImT5n+l+/E=,tag:bIuXmV6VoID7IAY2JUNVkQ==,type:str]
     # Extra certificate subject alternative names for the machine's certificate.
     certSANs: []
     #   # Uncomment this to enable SANs.
@@ -60,13 +60,13 @@ machine:
         #         defaultAction: SCMP_ACT_LOG
 # Provides cluster specific configuration options.
 cluster:
-    token: ENC[AES256_GCM,data:OxSkMM2cjlh9ntNhyjFbh8sWxd+RmmM=,iv:HLQOaCj3sdAXRF+56RLAbHWVIqMTAH8IzdgAGBq4+6s=,tag:/o9Y3wORgxP7D7KX9nEVvw==,type:str] # The [bootstrap token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) used to join the cluster.
+    token: ENC[AES256_GCM,data:Hd9ewxgYN+bIn87wNWyYH4CyTuA/J24=,iv:6UJfOVWYospPE9Q3x06GhkYTFDd57F/eUYB54OVHe/E=,tag:necCbS1XOCdYcHMzZg/uxA==,type:str] # The [bootstrap token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) used to join the cluster.
     # Etcd specific configuration options.
     etcd:
         # The `ca` is the root certificate authority of the PKI.
         ca:
-            crt: ENC[AES256_GCM,data:Pgjkx/THM/6y9AU3RGOwVcODUdwxEpI8CwAthUEewF4cXaPkxNLS9Vwo9AYquDrqT2K+l2YQ2/WDeaXUTkKx4/mOkip9V6uWeSQWM7VYW8Bf06x16n6X2nJTCSxoU6zWMfT8cpgmgMoypIotCVLw6l6ACsBSLcCZ7EyaiKnYU7yEq9EsN9eqUTYNbyRR+RCRjPzauqdPxfslhwbCfCCjJBTSXFoxkZgbYGMH8GQU4UrlgvA9GyFmu21KHe4oDpk+deU8rrux8slum7GTAy4DrSdYVc0IDAc5rpGBKjJaAwKatVFPXxS3euDvkqqiWY8vRYto5g2WD35XlR8fx3aZbiBC5sjl8f45Rt/+dnxQjEI0acjxtVSoqL2IIk8p3sM/hDlmnvu6TMOHeW/SqYBgIjg0y86McMgZX/AGxU4KloDe1c5deI9m8vN0B1yWiihq+4XXmK9owGGakT/KttEqWAs1NzYmAj0dLZjohjiA30FMcDAyO9VqxNyW/YlChXbETVz1BsufoCF0hStn1ymdZmWmg/ne5b4G3aU8s6NX9p9rKEa/j/rPaEMqHbAWLUBiRClbJ9RyG7F/zXOn9zbBDS3mT/JdGn3u0zOnfUhiQ4Z1leNc6vymYwMAEhGSaC9tuHT4XMhtiZjbWzeXoBU1NJItYuEsL1FHYHryKMPIybX72Tx2XcGUHzX6HIhsOf8eyBjqWeYT5Vr3JzC7UhUq/0Lzp1Abj2uyUD0XDHRG1hDpY8pmg6F62XXXASmwLQ2aKVk+93Dw10rK6ScISOvICwm+mnNUAlxKfD4eUeyk7grR831gpc8x0IgIGclSMIEVZ2i4p1E+Z0QprP7P+PIFWMK5q6eSQT0OHr0THov6+Dfk/rItFNkKnOfKEhco38TmBUjKMQjUmo1eERccL+gFtODUq4vqZgcE8eadVpwsNcib0aUXTFCHMP3+aT37I1xAljKmxqQAtnaZNIKKH+Y7okbvDRFp6IolbGjiAfK6wyHGIAxjHagXzrA78eckkMtf3rYdSA==,iv:Omj5BnqY/8IUQNfWrIXi4aU0lXqu2Hi1XiLe5qn1It8=,tag:v5SAj9oO0iWcQO0miX0ehA==,type:str]
-            key: ENC[AES256_GCM,data:0CY40WqoA3PiX4pGuH+UmeOpJoOh8d8kOeNdFFmW8bkvhdl7ahXoO35O7fm7tT7a1QCq8yZi0Cq778J4pZlZRUDxybB5fMMY6J/fOfTvSUrUT+xBxbLCKG0vHHD0L0a7CmF4GWNTK7BDweCRIDIs1Qr55POIkP9Y2FD08edjbkrvumVOuBdvxBubeXIq2kdYaQWychz212tt7etq4TuwDjoR3XKpZJQdX/9Vk4VvI7HgkcfDDPwij1tcAT/bf/VaOxL3GYLoaBZxheDZabLWMl2Wp6KcwtTOkWwsaM5hjwjGG/UpmH5pjDOhg/2QqSNOvbLyWyPPCLqCqhlGb17vcO6gpGt2GYqtgPDRSCrAGpHQyRm+eFdzI4TSri9dwCWa6zCZVUwQuEWUqSCVmdlV2A==,iv:J2nAeLuByJHQFzMmbY5ggZqMOnLp5hO2JmRKrsX6nrA=,tag:49EGb4zT8SOm6Iw9cRPoPg==,type:str]
+            crt: ENC[AES256_GCM,data:3hX8tqtoFPT/VAEGPAqW3MoixiG8vWjIKCT+nyO9tYno4QoAvNKtYeZIEJdalOsmb0xTLx+CXUWwSlXVvcRKTaoVxEym0UcPkEdKMjsOSc8IUawWRjOTNz06ohHaw98QQvfI6gvlHm6XtLlvJxWFjx5RwXzPegV8gxL52VPP8B+qIKgl8qDHYH++tcVrVhNMRNoh+WmXO61TGM6hXT90gXgWN7BK78aAimK7UxoZCFdojaHsaHM3ky3vsVSXKg+eqqfoWct5g+d7B5EH7RUHc8zCcccj2Xo0WedPrg+cDajpHqGpbXhlSaHYKKXiVXexPqHvitP8Wx54jyCakEjJQdwsEPiDZ09jk/xdpdZwZIptSQrgD7CDxL/usL8YuhKSafArZjvph6ytu0zyOJ4YHeddGWaMrLp4SpXA5jlNlL35xNkbVDt5qXE8YAVRV9rUi7P9uyYPah2SQZE0Q2OKrvWLmt83bEsCukmgqsfjDYknwMtsJwDyETTilx9TjFLJhrJo8vVSPYVrraqqVpoS4Yr7GWt4itV4dBIb8b+Vf80hvzPpSU8r9nKnqGpnyhs2kLq6AZGIOAi4bg6Lga3OcdT1O5l/v/UQ31/V+UAo3fO4m0U2jv8/l6gRzME/CNW6hMHns7279+fTFkLBKVhVjoS8Zrc6lzXD0EQUzv+/6tpfHslyfvp6fph+qtOjaTTvvYLfeNFVfZjCyYv1rJvsvwRRRtHXiIFenXOGh9YoM5D5zjNtvn0T3wn/k/KHTYGhriibJ0CwAP0qXbsRhy9e6c7QQKs5GgF8Zi3v2Vl2w8M/3UmSx2b3NGL0BeNfm49um6U/uHNsDAffml4BWxAhXlCjYErG5XlgnYeW/oD1iUuXuN6RrltS2gElsKKH0vrbEAQX6Q4VaKIAcnmyzo31+n4kWDza/waq/BNtEpsUUwxnbUN5nVi5GXIXL3REhaTMxX4NS1Bv0QrQoG1c2Bz125vyGOpzSM2ze37zG5CNz4WCQzE0IuFY22hZONOTit4tDFoGWw==,iv:WMO2Is59obmYiqzuyt8Zo+AR+KXF7U8c1S9HdkDWQ2o=,tag:x387xF55SSXWAFqIW7uS9Q==,type:str]
+            key: ENC[AES256_GCM,data:XhlbRLHr/eWXwYCMz9EycztBt2867elAktn9iMGfsIacGJDr54JcNaX/bqD3zvTgkYtZojHsXiAu+Kh2Xem34nd2J7npohQQpkM87/gBbM7CQa/xtls8sgKauzv2ZIlJQ3f4sexz72rULeYQ6CTlQXE8ELiOCHnrm7alQm36RI5Emtlypcr4UOcSC7mjp5gOAf32YoDSeMic989JFTSLvjWyhjewGWvChqgoufnMYrajT6LDMAwq2M8ZJ3cRqXu8qnbcBAiJAfwSG6l2Ult9MoXtshQs4on+0ob/gUZ7SEzFhj58mkndikbd9ZcVq4iGlouyJ+CHEaYUzEPJ7rFT8Ey9TEoJPTGmCoMYHrIfvwxxbAq/bBOTRb9Y4A9Wc4Q8a93DhMfAKE8AOvY+87/Wrw==,iv:bQQOn178rBol0GQwvxfa1nLA0kd0D28KOcPMZJwQY74=,tag:t4PW+RS355UMfPFLVMxykw==,type:str]
             # # The container image used to create the etcd service.
             # image: registry.k8s.io/etcd:v3.7.3
             # # The `advertisedSubnets` field configures the networks to pick etcd advertised IP from.
@@ -86,16 +86,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -106,16 +106,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -126,16 +126,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -153,16 +153,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -175,16 +175,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -220,16 +220,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -239,16 +239,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -258,16 +258,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -278,16 +278,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -298,16 +298,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -333,16 +333,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -358,16 +358,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -386,21 +386,21 @@ issuingCA:
         5YxAgcK8N629aWMSz//0LLh5s3m8WxdzIvlg6gIhAJ4r6W4EJyK7cdv8e4JtwUxP
         LZwQl/2vcGBLb3Uw9ihu
         -----END CERTIFICATE-----
-    key: ENC[AES256_GCM,data:QfzwH1JDCMYEu27CpZE7yWu1alEPXoY4Qe+HS9/jGb1dzLY1FB8qJakvM59XgC8TRAenRGRCTeihQimJHNXnKTK1A+f4YtjcZCcjJcoRNWJfe/e7DGJJ/8sPGFyMx9WJcV2mT4syZf4572WjWwkRKHRM5eXliiurMgwnZG+zQ2Y1KfVJQ4E4+BTPa/3I6eHWV9empXS86k/JIyYuyMYu5UK/gLAmLv23dnTNsSeG33s1sF9pmxRToX4ibWRqdCvay7n3IQyaoyU7L5tsZMF6C0dyjSk3kgcGznqOL9P7Dw2YcHo=,iv:jKDlICmsC//pLfHmKoj++CvQz4AW3zmQlJtO8NTu6EU=,tag:cXdTy8K2MZqAKfNs9gQXhg==,type:str]
+    key: ENC[AES256_GCM,data:kEywIq0Qao57yfs4nIokpaNuawuFtjQS1ZN7SEJfiFnJ1mYvjTYBj6VUT+EtYv9A3XPK+ThnS6lxJNB5LPQUFpvT2QpTrfbBqpStgSRo9g5H49qDmSIFuQmapHaQxYdVrRT2kVuXLH11lLlhAmE1+sSWzwQBc396mPAaVdZKWklY69FrKVJjyqgu3V55l5KLGDUT26tUo38CWeMdiqZlw2eYOjRTMOTTO+CjyAmAsl/Hr1BbO1QlJX35I20vi+g5FIUYt11mb+EB9IIWo7Pct9qN4FEZguI2PZ9cR09gL803mmw=,iv:N8tevYD+Uv2JKp2cxfzxi652fk/tKzZKhuTxfx6Z+qo=,tag:p3lCBLYF/OkI+6cO4wF/BA==,type:str]
 sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -410,16 +410,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -437,21 +437,21 @@ issuingCA:
         IEOvxapzyKaRMLURycrGLquNRBg7uRb+2FXBBMx3n60BAiEA+0HqKrVaPDtq2keZ
         11CPoXqWG+Tosvnk1H3LPF/y7O0=
         -----END CERTIFICATE-----
-    key: ENC[AES256_GCM,data:LESGAQB1Ji7Y3FYDVIpDJI6EAu0YuIdqc+ngh0HOklHG/Jr4tHkXR/VMLHIhMCtbV0vUSbXs/kt9xMmWDSIPRAt1J+QTyhTmKTSa+VDMhYt7g3NFwe72lZFhq9mHKyIuDaIBJ7lwGHtBge6BcyovVXTLFZeM6amyKBQJNKAh3wiyRNPvCuUSVBFA1JdnuObyNayT16SCOl0lYk58xcBqfNyT7l5IgLV3ZuaypEO4tHzDDusGoLNZq+Vh2bkaDPXZv5z7BBdbBSDUKuErMmzzDONbQYuGdsxPGMYUmUci0PsMSEc=,iv:MIcQOjHhpVQzo7EfFDGVC6jsJtesVzCLPkKi8se8Dn4=,tag:mnlwV6ZTs5bPSH2BE7R6ig==,type:str]
+    key: ENC[AES256_GCM,data:V2lv0jvTjtrwmVVc3UeEntiGmH6bB62rxIHxaOFj5EtAU6vlhoMFknEq8+ng5pN4q9WrKwWUDgpGMHiZKIxegMvXlEf//F8bxUJGh8FPLg5WA3+QV6ebxd7fFSDKrSAfxlUOG2fihUvdM9PO7QdvUF5lcAoef7UUrya5KetCRy4rV6t1Fdq9iGQYTvCd4iAfiqQL7Lyw57Wc2JTP29ulQzDlFXp7N7ElTIAHHQDdjC+er64ek0qNT/jUzCRf+ajC9WNvyQM3YIuAJGueyJeTBNCMHAwG6hb45XusyD96gjZUEsE=,iv:zdsJ/4mLQH7CsRBcsLqfMINoLC7nVBzVp1U/c8s7bBY=,tag:69Rj7MjUr4yC401tlceTWA==,type:str]
 sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -477,16 +477,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -501,16 +501,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -528,16 +528,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -548,16 +548,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -568,16 +568,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -589,45 +589,45 @@ config:
             - secretbox:
                 keys:
                     - name: key2
-                      secret: ENC[AES256_GCM,data:3sN+7PlyTm7hkw+dmSmOVJkyteCIx3CnkzorukIkaHgqdWheMW0MTq4rH3I=,iv:QluAHchdSnMFSoAiPGzT/kp6Vmsraqae2IurNGicMPk=,tag:RBIQR6XMubR2VT3SJ2WxdQ==,type:str]
+                      secret: ENC[AES256_GCM,data:AxlZTjKEfdU1OWTurYA8bGKuucloBHx5Cv9i1/GDJjZdCudA7V3Nq2H/NQo=,iv:UqkWgu0o2duu513fdMLMpc338fg76toE05QSf2pHhfI=,tag:zqfyyqfHC7ICpoPz5mhkoQ==,type:str]
           resources:
             - secrets
 sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
 kind: KubeServiceAccountConfig
 # The service account issuer configuration.
 issuer:
-    privateKey: ENC[AES256_GCM,data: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,iv:0vH8nIn/ZrlSWSAEXXH7pPKeBzf2NAINbO1fgEh9BEE=,tag:0Gn1wroWz32ljCRYP2A/Mw==,type:str] # The key which is used to sign the service account tokens.
+    privateKey: ENC[AES256_GCM,data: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,iv:T4BfvXAkS3K4IjacWWWowssqW+u8yB3x4po1fzalSco=,tag:SO9LYqHt65InvB8cvevo6g==,type:str] # The key which is used to sign the service account tokens.
     issuerURL: https://192.168.178.101:6443 # The issuer URL which is used to sign the service account tokens.
 sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -637,16 +637,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -656,16 +656,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -677,16 +677,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -698,16 +698,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -717,16 +717,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -760,16 +760,16 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
 ---
 apiVersion: v1alpha1
@@ -784,14 +784,14 @@ sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB4L0JMSEZSd0toSnA5aGVh
-            UlEyako1WGtBZHE3cjRiK1Vwdi9xcGVXVFI0CkxqRUJsNGlRZXRscXBOWlY1MlBD
-            dDZsb2N4UFJWYkFXZWVEM3ZVbDRWdWcKLS0tIC9ydkNoMm0vK2dSSDYxT2JGVXo5
-            SzRWV2pSVDByOUFwRTFBSVlGWjBxcE0KF8YWjNA2KHrf9n8jt78OpeQ3wTu2qNXQ
-            I8NnAA0ltSg0EoL8OaM27B0ltSlyq6zKiun9xShydbWcWoCjz1tmdA==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTRTFyQ1hGVnlFdWExRk9o
+            OGpNRkhmWFB0Mjc2SXNOVGRveFB3SWVJUFhVCmZRZGtUMmQyeEZLZ1RGdEtXQ29I
+            UExsSVpQMG15RGJxRHM5QzZrdGpPVncKLS0tIHNDWEsxcTlrOVJJbFhOblhUclpy
+            WmJUYnZRMmxlbjVPbEUxSEhrZU94cVUKIsrKhqV3p9iOY8fYSEztGtnezA9/CztB
+            Hxy05o9Qr0N5UtMXUdva38O/y47i1X9Mu2iLczEDjaovGc1kEPR8ZQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1ztxdvvz40vgyyskexhl26plh37rn8axeahsfh49tqkwvy8vv7f4st8kcw5
     encrypted_regex: ^(data|stringData|crt|key|secret|secretboxencryptionsecret|bootstraptoken|id|token|privateKey)$
-    lastmodified: "2026-12-17T17:30:49Z"
-    mac: ENC[AES256_GCM,data:d40+lxr2+py7W/QpXd/FkPVBhUjApwaTeqIvxtv2+drjUWuIpB2LiH8KhWHcncWOw0W7sOvBojK3GJLEyig8HgqUki4mGCCUwqe8KgvblrBOW1M5cetpDuPru0pbM7+CfJndwm++pVc4RNvmrzFcJzuN6YCAfw29zz2UHtTXeh8=,iv:d3DttQVvBqLf5YIHINn0+bNwx/q2hbV8/F7RoyqBO9g=,tag:lOZjPxt3BP9FjSoO2nlubA==,type:str]
+    lastmodified: "2026-12-17T17:40:33Z"
+    mac: ENC[AES256_GCM,data:i1PJ3bfHD5Bk1njU52cNAclFjMsDfk68mtA2tFv82AZN2nIMGbSNiURcbRzLRI+E5cTAR1kfdq6r/Xkul3kbqjGfAJh4NfoFC9XXZT9AmwY8LjQKkIAH5p3AsWlhNRDWoau61/mstiOHBK45OjcG5OTmcb1g5WziO8ZoKO5JCYY=,iv:le5nrqZ1SFCLFym7QgoY1bMckTa7zO7udtKHO4Y7NPk=,tag:O3cPmu5ohYNuhT3AKpk56w==,type:str]
     version: 3.13.3
