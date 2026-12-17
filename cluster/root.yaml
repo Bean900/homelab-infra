@@ -1,17 +1,20 @@
+# root-app: App-of-Apps Entry Point
+# Verwaltet alle Application- und ApplicationSet-Ressourcen im Pfad `cluster`.
+# Jede Änderung in `cluster/` wird von dieser Applikation synchronisiert.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: root-app
-  namespace: argocd 
+  namespace: argocd
 spec:
   project: default
   source:
     repoURL: 'https://github.com/Bean900/homelab-infra.git'
-    path: cluster    
+    path: cluster
     targetRevision: HEAD
   destination:
     server: 'https://kubernetes.default.svc'
-    namespace: argocd  
+    namespace: argocd
   syncPolicy:
     automated:
       prune: true
