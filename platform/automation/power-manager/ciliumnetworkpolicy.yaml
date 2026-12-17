@@ -1,0 +1,75 @@
+# Egress/Ingress des Power-Managers.
+#
+# WARUM CiliumNetworkPolicy statt networking.k8s.io/v1 NetworkPolicy:
+#   Das Cluster nutzt Cilium (mit kube-proxy-Replacement). Cilium uebersetzt die ClusterIP
+#   (10.96.0.1:443) bereits per Socket-LB auf das Backend (192.168.178.101:6443) und prueft die
+#   Policy gegen DIESES Ziel. Dabei gilt:
+#     * ipBlock-Regeln matchen NIE Cluster-Nodes (Host-/Remote-Node-Identitaet) -> eine Regel
+#       "192.168.178.101/32:6443" greift nicht, der kube-apiserver bleibt gesperrt (Timeout).
+#     * Eine Regel auf 10.96.0.1:443 ist wirkungslos, weil Cilium nach der Uebersetzung Port 6443 sieht.
+#   Nodes, hostNetwork-Pods (Home Assistant, kube-apiserver, Talos-API) werden in Cilium ueber
+#   Entities adressiert: kube-apiserver / host (lokaler Node) / remote-node (andere Nodes).
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: power-manager
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: power-manager
+  # Kein Ingress erlaubt (kubelet-Probes sind von Cilium immer erlaubt).
+  ingress:
+    - {}
+  egress:
+    # DNS
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+    # Kubernetes API (ClusterIP 10.96.0.1:443 -> Backend <control-plane>:6443)
+    - toEntities:
+        - kube-apiserver
+        - host
+        - remote-node
+      toPorts:
+        - ports:
+            - port: "6443"
+              protocol: TCP
+    # Home Assistant (hostNetwork auf dem HP -> Entity host/remote-node, Port 8123)
+    # Talos-API (apid, Port 50000) auf HP und nipogi (talosctl shutdown)
+    - toEntities:
+        - host
+        - remote-node
+      toPorts:
+        - ports:
+            - port: "8123"
+              protocol: TCP
+            - port: "50000"
+              protocol: TCP
+    # Minecraft Busy-Probe (normaler Pod, ggf. auf nipogi)
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: minecraft
+      toPorts:
+        - ports:
+            - port: "25565"
+              protocol: TCP
+    # Falls Home Assistant doch als normaler Pod laeuft
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: home-assistant
+      toPorts:
+        - ports:
+            - port: "8123"
+              protocol: TCP
+    # GitHub Release Download (fetch-talosctl initContainer, inkl. Redirect auf Release-Assets)
+    - toEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
