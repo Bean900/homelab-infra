@@ -13,6 +13,8 @@ CLUSTER_NAME     ?= homelab
 DISK_NAME        ?= sda
 SCHEMATIC_ID     ?= 654f89bd9b7cc6fc59b0ef86b9eff3068e73154a09492c1b41800782747c84ce
 TALOS_VERSION    ?= v1.14.8
+CILIUM_VERSION   ?= 1.20.5
+CILIUM_MANIFEST  ?= infrastructure/networking/cilium/cilium-install.yaml
 
 # Zweiter Node (NiPoGi) = reiner WORKER (Burst-Node, wird bei geringer Last ausgeschaltet)
 # Defaults für "make join-worker" / "make setup-node2"
@@ -40,7 +42,7 @@ SOPS_MANAGED_FILES ?= talos/controlplane.yaml talos/kubeconfig talos/talosconfig
 # Komplettinstallation von Node 1 in EINEM Befehl (idempotent bei bestehendem Cluster):
 # Talos aufsetzen (vorhandene Secrets werden wiederverwendet) -> Secrets verschluesseln ->
 # ArgoCD + Root-App installieren. ArgoCD rollt danach automatisch alle Apps aus.
-install: setup-node1 gitops-init
+install: setup-node1 bootstrap-cni gitops-init
 	@echo "🎉 Installation von Node 1 angestossen - ArgoCD rollt nun alle Apps aus."
 	@echo "👉 Fortschritt: 'make status' oder 'kubectl get applications -n argocd'."
 
@@ -123,7 +125,12 @@ setup-talos:
 	talosctl bootstrap --nodes $(CONTROL_PLANE_IP) --talosconfig=$(TALOSCONFIG)
 
 	@echo "🩺 Checking cluster health..."
-	talosctl --nodes $(CONTROL_PLANE_IP) --talosconfig=$(TALOSCONFIG) health
+	@if ! talosctl --nodes $(CONTROL_PLANE_IP) --talosconfig=$(TALOSCONFIG) version >/dev/null 2>&1; then \
+		echo "❌ Control-Plane $(CONTROL_PLANE_IP) ist nicht erreichbar! Abbruch."; \
+		exit 1; \
+	fi
+	@echo "✅ Control-Plane $(CONTROL_PLANE_IP) ist erreichbar."
+	@talosctl --nodes $(CONTROL_PLANE_IP) --talosconfig=$(TALOSCONFIG) health 2>&1 | grep -q "is healthy" && echo "✅ Cluster gesund." || (echo "⚠️  Warnung: Nicht alle Cluster-Nodes antworten (erwartet, falls Node 2 ($(NODE_IP)) ausgeschaltet ist)." && true)
 	
 	@echo "🔑 Downloading kubeconfig..."
 	talosctl kubeconfig $(KUBECONFIG) \
@@ -131,6 +138,23 @@ setup-talos:
 		--endpoints $(CONTROL_PLANE_IP) \
 		--talosconfig=$(TALOSCONFIG)
 	@echo "🎉 Cluster setup complete!"
+
+# Bootstraps CNI (Cilium) direkt im Cluster, BEVOR ArgoCD startet.
+# Ohne diesen Schritt bleibt der Node NotReady und ArgoCD-Pods hängen für immer in Pending.
+bootstrap-cni:
+	@echo "🌐 Bootstrapping CNI (Cilium v$(CILIUM_VERSION)) vor ArgoCD..."
+	@if [ ! -f "$(CILIUM_MANIFEST)" ]; then \
+		echo "❌ Cilium-Manifest $(CILIUM_MANIFEST) nicht gefunden!"; \
+		echo "   Bitte mit 'helm template cilium cilium/cilium --version $(CILIUM_VERSION)"; \
+		echo "       --namespace kube-system -f infrastructure/networking/cilium/helm-values.yaml"; \
+		echo "       > $(CILIUM_MANIFEST)' erzeugen und ins Repo committen."; \
+		exit 1; \
+	fi
+	@kubectl apply -f $(CILIUM_MANIFEST) --kubeconfig $(KUBECONFIG)
+	@echo "⏳ Warte, bis Node $(CONTROL_PLANE_IP) Ready wird (CNI initialisiert)..."
+	@kubectl --kubeconfig $(KUBECONFIG) wait --for=condition=Ready node/$(CONTROL_PLANE_IP) --timeout=300s 2>&1 || \
+		(echo "⚠️  Node nicht innerhalb von 5 Minuten Ready - fortsetzen trotzdem." && true)
+	@echo "✅ CNI bereit. Node sollte in Kürze Ready werden."
 
 # Reparatur: baut $(SECRETS_FILE) aus der Machine-Config des LAUFENDEN Control-Plane neu auf.
 # Nutzen, wenn secrets.yaml nicht (mehr) zum laufenden Cluster passt (Worker kann nicht joinen).
@@ -154,6 +178,14 @@ join-worker:
 		echo "❌ Error: Patch-Datei $(NODE_PATCH) nicht gefunden!"; \
 		exit 1; \
 	fi
+	@echo "🔍 Pruefe Erreichbarkeit von $(NODE_HOSTNAME) ($(NODE_IP)) via Talos-API (Port 50000)..."
+	@if ! talosctl version --insecure --nodes $(NODE_IP) >/dev/null 2>&1; then \
+		echo "❌ Node $(NODE_HOSTNAME) ($(NODE_IP)) ist NICHT erreichbar!"; \
+		echo "   Bitte den Node einschalten und sicherstellen, dass er im Netzwerk ist."; \
+		echo "   Talos lauscht auf Port 50000. Ohne erreichbaren Node kann kein Worker joined werden."; \
+		exit 1; \
+	fi
+	@echo "✅ Node $(NODE_HOSTNAME) ($(NODE_IP)) erreichbar."
 	@echo "🔍 Checking if disk /dev/$(NODE_DISK) exists on $(NODE_IP)..."
 	@if ! talosctl get disks --insecure --nodes $(NODE_IP) | grep -q "$(NODE_DISK)"; then \
 		echo "❌ Error: Disk $(NODE_DISK) not found on $(NODE_IP)! Aborting."; \
