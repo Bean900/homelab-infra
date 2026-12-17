@@ -47,7 +47,7 @@ class Config:
         self.talos_secret_dir = _s("TALOS_SECRET_DIR", "/var/run/secrets/talos.dev")
 
         self.ha_url = _s("HA_URL", "http://home-assistant.home-assistant.svc.cluster.local:8123").rstrip("/")
-        self.ha_entity = _s("HA_SWITCH_ENTITY", "switch.nipogi_power")
+        self.ha_entity = _s("HA_SWITCH_ENTITY", "light.office_power_plug")
         self.ha_token = _s("HA_TOKEN")
 
         self.burst_label = _s("BURST_POD_LABEL", "homelab.lab/workload-class=burst")

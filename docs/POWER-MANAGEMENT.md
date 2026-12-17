@@ -95,7 +95,7 @@ Alle in `platform/automation/power-manager/config.env` (Änderung per Git → Ar
 | `MIN_UPTIME_SECONDS` / `MIN_OFFTIME_SECONDS` | 900 / 300 | Mindestlaufzeit / Mindestpause (gegen Flapping) |
 | `ABSORB_CPU_PCT` / `ABSORB_MEM_PCT` | 60 / 75 | max. projizierte HP-Last nach dem Herunterfahren |
 | `BUSY_PROBES` | Minecraft | Kein Herunterfahren bei Spielern (leer = aus) |
-| `HA_SWITCH_ENTITY` | `switch.nipogi_power` | Entity der Steckdose |
+| `HA_SWITCH_ENTITY` | `light.office_power_plug` | Entity der Steckdose |
 | `DRY_RUN` | false | nur loggen (automatisch aktiv, solange kein HA-Token gesetzt ist) |
 
 ## Einrichtung (Neu-Deploy)
