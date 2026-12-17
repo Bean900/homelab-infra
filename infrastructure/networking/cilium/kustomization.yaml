@@ -3,10 +3,10 @@ kind: Kustomization
 
 namespace: kube-system
 
-helmCharts:
-  - name: cilium
-    repo: https://helm.cilium.io/
-    version: "1.20.5"
-    releaseName: cilium
-    namespace: kube-system
-    valuesFile: helm-values.yaml
+# Cilium wird nicht mehr über dieses kustomization deployed.
+# Stattdessen verwaltet eine eigene ArgoCD Helm Application (cluster/cilium.yaml)
+# das Cilium Helm Chart (https://helm.cilium.io). Damit kann Renovate die
+# Chart-Version (targetRevision) ändern und ArgoCAD fuehrt helm upgrade im Cluster durch.
+# Die initiale Installation vor ArgoCD erfolgt ueber 'make bootstrap-cni'
+# (kubectl apply auf infrastructure/networking/cilium/cilium-install.yaml).
+resources: []

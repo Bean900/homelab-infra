@@ -10,6 +10,7 @@ spec:
   sourceRepos:
     - 'https://github.com/Bean900/homelab-infra.git'
     - 'https://charts.longhorn.io'
+    - 'https://helm.cilium.io'
   # Nur der lokale Cluster. Namespace '*' bleibt, weil infrastructure-Apps in kube-system
   # (kube-vip, metrics-server) und longhorn-system deployen.
   destinations:
@@ -33,6 +34,8 @@ spec:
         directories:
           - path: infrastructure/*/*
           - path: infrastructure/storage/longhorn
+            exclude: true
+          - path: infrastructure/networking/cilium
             exclude: true
   template:
     metadata:

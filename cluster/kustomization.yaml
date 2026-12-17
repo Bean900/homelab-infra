@@ -6,5 +6,6 @@ resources:
   - applicationsets/platform.yaml
   - applicationsets/infrastructure.yaml
   - applicationsets/longhorn-helm.yaml
+  - cilium.yaml
   - argo-cd-self-managed.yaml
   - argo-cd-ingress.yaml  

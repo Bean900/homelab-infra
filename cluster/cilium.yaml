@@ -1,0 +1,39 @@
+# Cilium als ArgoCD Helm Application.
+# Renovate kann targetRevision (Chart-Version) hier ändern -> ArgoCAD macht helm upgrade im Cluster.
+# Initiale Installation erfolgt vor ArgoCD über 'make bootstrap-cni' (kubectl apply auf statisches Manifest),
+# damit der Node Ready wird und ArgoCD starten kann. Danach übernimmt ArgoCD Cilium.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cilium
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: infrastructure
+  source:
+    repoURL: https://helm.cilium.io
+    chart: cilium
+    targetRevision: 1.20.5
+    helm:
+      releaseName: cilium
+      valueFiles:
+        - $values/infrastructure/networking/cilium/helm-values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    retry:
+      limit: 10
+      backoff:
+        duration: 30s
+        factor: 2
+        maxDuration: 10m
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+      - SkipDryRunOnMissingResource=true
+      - Replace=true
