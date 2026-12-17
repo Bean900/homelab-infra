@@ -15,7 +15,8 @@
 defaultSettings:
   # Default fuer Volumes, die ueber die Longhorn-UI angelegt werden.
   # Fuer Kubernetes-PVCs ist persistence.defaultClassReplicaCount massgeblich.
-  defaultReplicaCount: 2
+  # Fuerzeitig 1, da nur hp260g4 verfuegbar ist (nipogi ist ausgeschaltet).
+  defaultReplicaCount: 1
   # Nur Nodes mit node.longhorn.io/create-default-disk=true oder =config
   # bekommen automatisch Longhorn-Disks.
   createDefaultDiskLabeledNodes: true
@@ -55,7 +56,7 @@ preUpgradeChecker:
 
 persistence:
   defaultClass: true
-  defaultClassReplicaCount: 2
+  defaultClassReplicaCount: 1
   reclaimPolicy: Retain
 
 longhornUI:
