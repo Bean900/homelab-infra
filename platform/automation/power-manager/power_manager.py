@@ -43,9 +43,6 @@ class Config:
         self.burst_node = _s("NODE_BURST", "nipogi")
         self.burst_ip = _s("BURST_NODE_IP", "192.168.178.102")
         self.talos_port = int(_f("TALOS_API_PORT", 50000))
-        self.talosctl = _s("TALOSCTL", "/opt/bin/talosctl")
-        self.talos_secret_dir = _s("TALOS_SECRET_DIR", "/var/run/secrets/talos.dev")
-
         self.ha_url = _s("HA_URL", "http://home-assistant.home-assistant.svc.cluster.local:8123").rstrip("/")
         self.ha_entity = _s("HA_SWITCH_ENTITY", "light.office_power_plug")
         self.ha_token = _s("HA_TOKEN")
