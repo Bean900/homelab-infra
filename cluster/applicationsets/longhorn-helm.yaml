@@ -16,6 +16,7 @@ spec:
       chart: longhorn
       targetRevision: 1.13.0
       helm:
+        releaseName: longhorn
         valueFiles:
           - $values/infrastructure/storage/longhorn/helm-values.yaml
         parameters:
@@ -47,7 +48,6 @@ spec:
             value: longhorn-backup
           - name: preUpgradeChecker.jobEnabled
             value: "false"
-      releaseName: longhorn
     - repoURL: https://github.com/Bean900/homelab-infra.git
       targetRevision: HEAD
       path: infrastructure/storage/longhorn
