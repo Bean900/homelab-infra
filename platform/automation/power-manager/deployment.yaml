@@ -27,6 +27,32 @@ spec:
         runAsGroup: 65534
         seccompProfile:
           type: RuntimeDefault
+      initContainers:
+        # Laedt talosctl (statisches Binary) inkl. SHA256-Pruefung. Version = Cluster-Version (makefile: TALOS_VERSION).
+        - name: fetch-talosctl
+          image: curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
+          command:
+            - sh
+            - -ec
+            - |
+              cd /opt/bin
+              BASE="https://github.com/siderolabs/talos/releases/download/v1.14.8"
+              curl -fsSL --retry 5 --retry-delay 5 -o talosctl "$BASE/talosctl-linux-amd64"
+              curl -fsSL --retry 5 --retry-delay 5 -o sha256sum.txt "$BASE/sha256sum.txt"
+              EXPECTED="$(grep 'talosctl-linux-amd64$' sha256sum.txt | awk '{print $1}' | head -n1)"
+              [ -n "$EXPECTED" ] || { echo "kein Hash fuer talosctl-linux-amd64 gefunden"; exit 1; }
+              echo "$EXPECTED  talosctl" | sha256sum -c -
+              chmod 0755 talosctl
+              rm -f sha256sum.txt
+              ./talosctl version --client --short || ./talosctl version --client
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: bin
+              mountPath: /opt/bin
       containers:
         - name: power-manager
           image: python:3.13-alpine@sha256:8451adc2cf05f2fb0c76ef80e3a9f9b6866b1d20137f6d39e9dc955c41cb7f56
@@ -69,6 +95,9 @@ spec:
             - name: app
               mountPath: /app
               readOnly: true
+            - name: bin
+              mountPath: /opt/bin
+              readOnly: true
             - name: talos
               mountPath: /var/run/secrets/talos.dev
               readOnly: true
@@ -78,6 +107,8 @@ spec:
         - name: app
           configMap:
             name: power-manager-script
+        - name: bin
+          emptyDir: {}
         - name: tmp
           emptyDir: {}
         - name: talos
