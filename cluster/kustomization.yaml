@@ -5,5 +5,6 @@ resources:
   - applicationsets/applications.yaml
   - applicationsets/platform.yaml
   - applicationsets/infrastructure.yaml
+  - applicationsets/longhorn-helm.yaml
   - argo-cd-self-managed.yaml
   - argo-cd-ingress.yaml  
