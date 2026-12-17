@@ -247,7 +247,7 @@ class KubeError(Exception):
 
 class Kube:
     def __init__(self):
-        self.base = os.environ.get("KUBE_BASE", "https://kubernetes.default.svc")
+        self.base = os.environ.get("KUBE_BASE", "https://kubernetes.default.svc.cluster.local")
         self.token_file = os.environ.get("KUBE_TOKEN_FILE", "/var/run/secrets/kubernetes.io/serviceaccount/token")
         ca = os.environ.get("KUBE_CA_FILE", "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt")
         self.ctx = ssl.create_default_context(cafile=ca) if os.path.exists(ca) else None
