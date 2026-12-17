@@ -51,7 +51,14 @@ spec:
       ports:
         - protocol: TCP
           port: 50000
-    # ClusterIP fuer Kubernetes API (10.96.0.1) + GitHub Release Download (fetch-talosctl)
+    # Kubernetes API (ClusterIP 10.96.0.1:443) – Power-Manager muss Nodes patchen/cordonen/drainen
+    - to:
+        - ipBlock:
+            cidr: 10.96.0.1/32
+      ports:
+        - protocol: TCP
+          port: 443
+    # GitHub Release Download (fetch-talosctl initContainer)
     - ports:
         - protocol: TCP
           port: 443
