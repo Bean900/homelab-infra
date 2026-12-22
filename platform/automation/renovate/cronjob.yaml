@@ -33,7 +33,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: renovate
-              image: renovate/renovate:45.44.5@sha256:cd8c4b60e1fd612ad9d571919d31b55c8c628c1535fb3bd3801a8a105cf25d51
+              image: renovate/renovate:45.47.4@sha256:2c346867e687d7fc65eb6bb26460083c2cbea736202d29042770c612db857d7b
               imagePullPolicy: IfNotPresent
               securityContext:
                 allowPrivilegeEscalation: false
