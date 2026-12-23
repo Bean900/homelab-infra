@@ -65,6 +65,8 @@ spec:
               value: "VANILLA"
             - name: VERSION
               value: "26.4.1"
+            - name: DIFFICULTY
+              value: "hard"
             - name: MEMORY
               value: "8G"
             - name: MAX_PLAYERS
