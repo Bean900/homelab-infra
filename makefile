@@ -12,7 +12,7 @@ CLUSTER_NAME     ?= homelab
 # und ueberschreibt damit das --install-disk-Flag; dieser Wert steuert den Disk-Check).
 DISK_NAME        ?= sda
 SCHEMATIC_ID     ?= 654f89bd9b7cc6fc59b0ef86b9eff3068e73154a09492c1b41800782747c84ce
-TALOS_VERSION    ?= v1.14.8
+TALOS_VERSION    ?= v1.14.9
 CILIUM_VERSION   ?= 1.20.5
 CILIUM_MANIFEST  ?= infrastructure/networking/cilium/cilium-install.yaml
 
